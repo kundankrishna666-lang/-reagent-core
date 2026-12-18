@@ -559,7 +559,7 @@ canvas.sim-canvas {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: 20px;
+  padding: 22px;
 }
 .opt-btn {
   display: block;
@@ -574,21 +574,43 @@ canvas.sim-canvas {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
+.opt-btn:hover { border-color: var(--accent); }
 .opt-btn.correct { background: color-mix(in srgb, var(--accent-2) 24%, transparent); border-color: var(--accent-2); }
 .opt-btn.wrong { background: color-mix(in srgb, var(--danger) 22%, transparent); border-color: var(--danger); }
+.result-card {
+  text-align: center;
+  padding: 18px 10px;
+}
+.result-score {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.1;
+  margin: 8px 0;
+}
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 8, 18, 0.72);
-  backdrop-filter: blur(6px);
-  display: none;
+  background: rgba(2, 8, 18, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
   z-index: 80;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease, background 0.22s ease;
 }
-.modal-backdrop.open { display: flex; }
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  background: rgba(2, 8, 18, 0.62);
+}
 .modal-card {
   width: min(680px, 100%);
   max-height: 88vh;
@@ -598,6 +620,11 @@ canvas.sim-canvas {
   border-radius: 20px;
   padding: 22px;
   box-shadow: var(--shadow);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.22s ease;
+}
+.modal-backdrop.open .modal-card {
+  transform: translateY(0) scale(1);
 }
 .modal-head {
   display: flex;
@@ -848,7 +875,7 @@ footer {
       <button class="close-x" id="closeProfileModal" type="button">✕</button>
     </div>
     <p style="font-size:13px;color:var(--muted);margin-top:0;">
-      Saved locally in your browser (<code>localStorage</code>) with optional passkey/biometric status check when supported by your device. No password is sent to any server.
+      Saved locally in your browser (<code>localStorage</code>). Click outside or press Save to close smoothly.
     </p>
     <div class="slider-row">
       <label for="studentNameInput">Student Name</label>
@@ -859,8 +886,8 @@ footer {
       <input id="studentPinInput" type="password" maxlength="4" placeholder="e.g. 1108" style="width:100%;padding:10px;border-radius:10px;background:var(--bg-elev);color:var(--text);border:1px solid var(--line);">
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
-      <button class="btn primary" id="saveProfileBtn" type="button">Save Profile</button>
-      <button class="btn" id="checkBiometricBtn" type="button">Check Device Biometric / Passkey</button>
+      <button class="btn primary" id="saveProfileBtn" type="button">Save & Close</button>
+      <button class="btn" id="checkBiometricBtn" type="button">Check Biometric / Passkey</button>
       <button class="btn" id="clearProfileBtn" type="button">Clear Local Data</button>
     </div>
     <p id="profileStatusMsg" style="font-size:13px;color:var(--accent-2);margin-top:12px;"></p>
@@ -869,136 +896,66 @@ footer {
 
 <script>
 const TOPICS = [
-  [
-    "basic_concepts",
-    "Some Basic Concepts of Chemistry",
-    "रसायन विज्ञान की कुछ मूल अवधारणाएँ",
-    "Physical",
-    "Easy",
-    "⚛",
+  ["basic_concepts", "Some Basic Concepts of Chemistry", "रसायन विज्ञान की कुछ मूल अवधारणाएँ", "Physical", "Easy", "⚛",
     "Matter, laws of chemical combination, mole concept, molar mass, stoichiometry and limiting reagent.",
     "पदार्थ, रासायनिक संयोजन के नियम, मोल अवधारणा, मोलर द्रव्यमान, स्टॉइकियोमेट्री और सीमांत अभिकर्मक।",
     "n = m / M,  N = n × N_A,  Molarity (M) = n_solute / V_solution(L)",
     "6.022 × 10²³ entities in 1 mole; mass conservation in balanced reactions.",
-    "Preparing molar salt solutions in lab and calculating yield from limiting reagents."
-  ],
-  [
-    "atomic_structure",
-    "Structure of Atom",
-    "परमाणु की संरचना",
-    "Physical",
-    "Easy",
-    "◎",
+    "Preparing molar salt solutions in lab and calculating yield from limiting reagents."],
+  ["atomic_structure", "Structure of Atom", "परमाणु की संरचना", "Physical", "Easy", "◎",
     "Cathode/anode rays, Bohr model, de Broglie wavelength, Heisenberg uncertainty, quantum numbers and orbitals.",
     "कैथोड/एनोड किरणें, बोर मॉडल, डी ब्रोग्ली तरंगदैर्ध्य, हाइजेनबर्ग अनिश्चितता, क्वांटम संख्याएँ और कक्षक।",
     "E_n = -13.6 Z² / n² eV,  λ = h / (mv),  Δx · Δp ≥ h / (4π)",
     "Quantized energy shells and probability clouds (s, p, d) rather than fixed rigid tracks.",
-    "Atomic emission spectra in streetlights, fireworks colors and electron shells."
-  ],
-  [
-    "classification_periodicity",
-    "Classification of Elements and Periodicity in Properties",
-    "तत्त्वों का वर्गीकरण और गुणधर्मों में आवर्तिता",
-    "Inorganic",
-    "Easy",
-    "▦",
+    "Atomic emission spectra in streetlights, fireworks colors and electron shells."],
+  ["classification_periodicity", "Classification of Elements and Periodicity in Properties", "तत्त्वों का वर्गीकरण और गुणधर्मों में आवर्तिता", "Inorganic", "Easy", "▦",
     "Modern periodic law, s, p, d, f blocks, atomic/ionic radius, ionization enthalpy, electron gain enthalpy and electronegativity.",
     "आधुनिक आवर्त नियम, s, p, d, f ब्लॉक, परमाणु/आयनिक त्रिज्या, आयनन एन्थैल्पी, इलेक्ट्रॉन लब्धि एन्थैल्पी और विद्युत ऋणात्मकता।",
     "Across period: Z_eff ↑, radius ↓, IE ↑; Down group: shells ↑, radius ↑, IE ↓",
     "Effective nuclear charge and shielding govern periodic trends across periods and groups.",
-    "Predicting reactivity of alkali metals, halogens and noble gases."
-  ],
-  [
-    "chemical_bonding",
-    "Chemical Bonding and Molecular Structure",
-    "रासायनिक आबंधन तथा आण्विक संरचना",
-    "Inorganic",
-    "Advanced",
-    "⬡",
+    "Predicting reactivity of alkali metals, halogens and noble gases."],
+  ["chemical_bonding", "Chemical Bonding and Molecular Structure", "रासायनिक आबंधन तथा आण्विक संरचना", "Inorganic", "Advanced", "⬡",
     "Ionic, covalent and coordinate bonds, VSEPR shapes, hybridization (sp, sp², sp³), dipole moment and MOT bond order.",
     "आयनिक, सहसंयोजक और उपसहसंयोजक बंध, VSEPR आकृतियाँ, संकरण, द्विध्रुव आघूर्ण और अणु कक्षक सिद्धांत।",
     "Formal Charge = V - N - B/2,  Bond Order = (N_b - N_a) / 2,  μ = q × d",
     "Electron-pair repulsion sets molecular geometry while orbital overlap forms sigma and pi bonds.",
-    "Water's bent polar shape, BF3 trigonal planar geometry and O2 paramagnetism."
-  ],
-  [
-    "thermodynamics",
-    "Chemical Thermodynamics",
-    "ऊष्मागतिकी",
-    "Physical",
-    "Advanced",
-    "♨",
+    "Water's bent polar shape, BF3 trigonal planar geometry and O2 paramagnetism."],
+  ["thermodynamics", "Chemical Thermodynamics", "ऊष्मागतिकी", "Physical", "Advanced", "♨",
     "System, surroundings, internal energy, enthalpy, Hess's law, entropy and Gibbs free energy spontaneity.",
     "तंत्र, परिवेश, आंतरिक ऊर्जा, एन्थैल्पी, हेस का नियम, एन्ट्रॉपी और गिब्स मुक्त ऊर्जा स्वतःस्फूर्तता।",
     "ΔU = q + w,  ΔH = ΔU + Δn_gRT,  ΔG = ΔH - TΔS",
     "ΔG < 0 indicates spontaneous process at constant T and P; energy and entropy balance.",
-    "Exothermic combustion, endothermic ice melting and phase change spontaneity."
-  ],
-  [
-    "equilibrium",
-    "Equilibrium",
-    "साम्यावस्था",
-    "Physical",
-    "Advanced",
-    "⚖",
+    "Exothermic combustion, endothermic ice melting and phase change spontaneity."],
+  ["equilibrium", "Equilibrium", "साम्यावस्था", "Physical", "Advanced", "⚖",
     "Dynamic chemical equilibrium, K_c and K_p, Le Chatelier's principle, ionic equilibrium, pH, buffers and K_sp.",
     "गतिक रासायनिक साम्य, K_c और K_p, ली शातेलिए का नियम, आयनिक साम्य, pH, बफ़र और विलेयता गुणनफल।",
     "Q_c vs K_c,  pH = -log₁₀[H⁺],  pH + pOH = 14 (at 298 K)",
     "Forward and reverse rates equalize at equilibrium; shifts oppose imposed stress.",
-    "Ammonia synthesis pressure/temperature tuning, blood pH buffer and antacid neutralization."
-  ],
-  [
-    "redox_reactions",
-    "Redox Reactions",
-    "रेडॉक्स अभिक्रियाएँ",
-    "Physical",
-    "Easy",
-    "⚡",
+    "Ammonia synthesis pressure/temperature tuning, blood pH buffer and antacid neutralization."],
+  ["redox_reactions", "Redox Reactions", "रेडॉक्स अभिक्रियाएँ", "Physical", "Easy", "⚡",
     "Oxidation number rules, oxidizing/reducing agents, disproportionation, redox balancing and electrochemical cells.",
     "ऑक्सीकरण संख्या नियम, ऑक्सीकारक/अपचायक, असमानुपातन, रेडॉक्स संतुलन और विद्युत-रासायनिक सेल।",
     "Oxidation = increase in O.N. (loss of e⁻); Reduction = decrease in O.N. (gain of e⁻)",
     "Simultaneous electron transfer links oxidation half-reaction and reduction half-reaction.",
-    "Rusting of iron, bleaching action, batteries and respiration energy transfer."
-  ],
-  [
-    "goc_principles",
-    "Organic Chemistry — Some Basic Principles and Techniques",
-    "कार्बनिक रसायन — कुछ आधारभूत सिद्धांत तथा तकनीकें",
-    "Organic",
-    "Easy",
-    "⌬",
+    "Rusting of iron, bleaching action, batteries and respiration energy transfer."],
+  ["goc_principles", "Organic Chemistry — Some Basic Principles and Techniques", "कार्बनिक रसायन — कुछ आधारभूत सिद्धांत तथा तकनीकें", "Organic", "Easy", "⌬",
     "Hybridization in carbon, IUPAC nomenclature, isomerism, inductive, resonance, hyperconjugation and reaction intermediates.",
     "कार्बन में संकरण, IUPAC नामकरण, समावयवता, प्रेरणी, अनुनाद, अतिसंयुग्मन और अभिक्रिया मध्यवर्ती।",
     "Degree of unsaturation (IHD) = C + 1 - (H + X - N)/2",
     "Electronic displacement (+I/-I, +R/-R) and carbocation/carbanion stability guide reactivity.",
-    "Benzene resonance stability, acidity of carboxylic acids vs phenols and chromatography."
-  ],
-  [
-    "hydrocarbons",
-    "Hydrocarbons",
-    "हाइड्रोकार्बन",
-    "Organic",
-    "Advanced",
-    "◈",
+    "Benzene resonance stability, acidity of carboxylic acids vs phenols and chromatography."],
+  ["hydrocarbons", "Hydrocarbons", "हाइड्रोकार्बन", "Organic", "Advanced", "◈",
     "Alkanes conformation and free-radical halogenation, alkenes addition and Markovnikov rule, alkynes and aromaticity.",
     "एल्केन संरूपण व मुक्त मूलक हैलोजनीकरण, एल्कीन योगात्मक अभिक्रिया व मार्कोनीकॉफ नियम, एल्काइन व ऐरोमैटिसिटी।",
     "C_nH_{2n+2} (Alkane),  C_nH_{2n} (Alkene),  C_nH_{2n-2} (Alkyne)",
     "Pi-electron density drives electrophilic addition in alkenes and substitution in arenes.",
-    "LPG/CNG fuels, polymer monomers like ethene/propene and aromatic solvents."
-  ],
-  [
-    "analytical_chemistry",
-    "Analytical & Lab Techniques (Volumetric, Qualitative & Purification)",
-    "विश्लेषणात्मक व प्रयोगशाला तकनीकें",
-    "Analytical",
-    "Creative",
-    "🧪",
+    "LPG/CNG fuels, polymer monomers like ethene/propene and aromatic solvents."],
+  ["analytical_chemistry", "Analytical & Lab Techniques (Volumetric, Qualitative & Purification)", "विश्लेषणात्मक व प्रयोगशाला तकनीकें", "Analytical", "Creative", "🧪",
     "Acid-base titration equivalence, standard molar solutions, crystallization, distillation, extraction and chromatography.",
     "अम्ल-क्षार अनुमापन समतुल्यता, मानक मोलर विलयन, क्रिस्टलन, आसवन, निष्कर्षण और क्रोमैटोग्राफी।",
     "M_1 V_1 n_2 = M_2 V_2 n_1,  R_f = Distance traveled by solute / Distance by solvent",
     "Stoichiometric mole ratio at endpoint and differential partitioning/adsorption separate mixtures.",
-    "Estimating concentration in lab titrations, separating ink pigments and purifying solids."
-  ]
+    "Estimating concentration in lab titrations, separating ink pigments and purifying solids."]
 ];
 
 const ELEMENTS = [
@@ -1162,6 +1119,7 @@ let state = {
   selectedElementZ: 6,
   quizIndex: 0,
   quizScore: 0,
+  quizFinished: false,
   answered: false,
   selectedOpt: null,
   params: {
@@ -1178,7 +1136,7 @@ let state = {
     pressureAtm: 2.0,
     tempEquil: 400,
     znConc: 1.0,
-    cuConc: 1.0,
+    cuConc: 5,
     alkeneConc: 5,
     hxPolarity: 70,
     solventRatio: 50
@@ -1320,14 +1278,8 @@ function getSimConfig(id) {
           { key: "molarMass", label: "Molar Mass (M, g/mol)", min: 2, max: 100, step: 1, unit: " g/mol" }
         ],
         readouts: () => {
-          const n = state.params.moles;
-          const M = state.params.molarMass;
-          const mass = n * M;
-          const particles = (n * 6.022).toFixed(2);
-          return [
-            ["Total Mass", `${mass.toFixed(1)} g`],
-            ["Entities", `${particles} × 10²³`]
-          ];
+          const n = state.params.moles, M = state.params.molarMass;
+          return [["Total Mass", `${(n * M).toFixed(1)} g`], ["Entities", `${(n * 6.022).toFixed(2)} × 10²³`]];
         }
       };
     case "atomic_structure":
@@ -1337,14 +1289,8 @@ function getSimConfig(id) {
           { key: "nOrbit", label: "Principal Quantum Number (n)", min: 1, max: 5, step: 1, unit: "" }
         ],
         readouts: () => {
-          const Z = state.params.zNum;
-          const n = state.params.nOrbit;
-          const eV = (-13.6 * Z * Z) / (n * n);
-          const rPm = (52.9 * n * n) / Z;
-          return [
-            ["Orbital Energy", `${eV.toFixed(2)} eV`],
-            ["Orbit Radius", `${rPm.toFixed(1)} pm`]
-          ];
+          const Z = state.params.zNum, n = state.params.nOrbit;
+          return [["Orbital Energy", `${((-13.6 * Z * Z) / (n * n)).toFixed(2)} eV`], ["Orbit Radius", `${((52.9 * n * n) / Z).toFixed(1)} pm`]];
         }
       };
     case "classification_periodicity":
@@ -1354,12 +1300,7 @@ function getSimConfig(id) {
         ],
         readouts: () => {
           const p = state.params.periodPos;
-          const rad = (210 - p * 13).toFixed(0);
-          const ie = (480 + p * 145).toFixed(0);
-          return [
-            ["Rel. Atomic Radius", `${rad} pm`],
-            ["1st Ionization Trend", `${ie} kJ/mol`]
-          ];
+          return [["Rel. Atomic Radius", `${(210 - p * 13).toFixed(0)} pm`], ["1st Ionization Trend", `${(480 + p * 145).toFixed(0)} kJ/mol`]];
         }
       };
     case "chemical_bonding":
@@ -1369,14 +1310,9 @@ function getSimConfig(id) {
           { key: "lonePairs", label: "Lone Electron Pairs", min: 0, max: 2, step: 1, unit: "" }
         ],
         readouts: () => {
-          const b = state.params.bondPairs;
-          const l = state.params.lonePairs;
-          const total = b + l;
+          const b = state.params.bondPairs, l = state.params.lonePairs, total = b + l;
           const shape = total === 2 ? "Linear" : total === 3 ? (l ? "Bent" : "Trigonal Planar") : (l === 0 ? "Tetrahedral" : l === 1 ? "Trigonal Pyramidal" : "Bent");
-          return [
-            ["Steric Domains", `${total}`],
-            ["VSEPR Shape", shape]
-          ];
+          return [["Steric Domains", `${total}`], ["VSEPR Shape", shape]];
         }
       };
     case "thermodynamics":
@@ -1388,10 +1324,7 @@ function getSimConfig(id) {
         ],
         readouts: () => {
           const dG = state.params.deltaH - (state.params.tempK * state.params.deltaS) / 1000;
-          return [
-            ["Gibbs Free Energy ΔG", `${dG.toFixed(1)} kJ`],
-            ["Spontaneity", dG < 0 ? "Spontaneous" : "Non-spontaneous"]
-          ];
+          return [["Gibbs Free Energy ΔG", `${dG.toFixed(1)} kJ`], ["Spontaneity", dG < 0 ? "Spontaneous" : "Non-spontaneous"]];
         }
       };
     case "equilibrium":
@@ -1402,46 +1335,33 @@ function getSimConfig(id) {
         ],
         readouts: () => {
           const p = state.params.pressureAtm;
-          const shift = p > 4 ? "Favors Fewer Gas Moles" : p < 2 ? "Favors More Gas Moles" : "Balanced Shift";
-          return [
-            ["Pressure Effect", shift],
-            ["Temp Setting", `${state.params.tempEquil} K`]
-          ];
+          return [["Pressure Effect", p > 4 ? "Favors Products (→)" : p < 2 ? "Favors Reactants (←)" : "Balanced Equilibrium"], ["Temp Setting", `${state.params.tempEquil} K`]];
         }
       };
     case "redox_reactions":
       return {
         sliders: [
-          { key: "znConc", label: "Anode Potential Drive (V)", min: 0.2, max: 2.0, step: 0.1, unit: " V" },
-          { key: "cuConc", label: "Electron Transfer Rate", min: 1, max: 10, step: 1, unit: "x" }
+          { key: "znConc", label: "Cell EMF Drive (V)", min: 0.2, max: 2.0, step: 0.1, unit: " V" },
+          { key: "cuConc", label: "Electron Flow Rate", min: 1, max: 10, step: 1, unit: "x" }
         ],
-        readouts: () => [
-          ["Anode Process", "Oxidation (e⁻ loss)"],
-          ["Cathode Process", "Reduction (e⁻ gain)"]
-        ]
+        readouts: () => [["Anode Process", "Oxidation (e⁻ loss)"], ["Cathode Process", "Reduction (e⁻ gain)"]]
       };
     case "goc_principles":
       return {
         sliders: [
-          { key: "hxPolarity", label: "Conjugation / Inductive Delocalization (%)", min: 0, max: 100, step: 5, unit: "%" }
+          { key: "hxPolarity", label: "Resonance / Delocalization (%)", min: 0, max: 100, step: 5, unit: "%" }
         ],
-        readouts: () => [
-          ["Pi Delocalization", `${state.params.hxPolarity}%`],
-          ["Stability Effect", state.params.hxPolarity > 50 ? "High Resonance" : "Localized"]
-        ]
+        readouts: () => [["Pi Delocalization", `${state.params.hxPolarity}%`], ["Stability Effect", state.params.hxPolarity > 50 ? "High Resonance" : "Localized"]]
       };
     case "hydrocarbons":
       return {
         sliders: [
           { key: "alkeneConc", label: "Carbon Chain Length (n)", min: 2, max: 8, step: 1, unit: " C" },
-          { key: "hxPolarity", label: "Electrophile Reactivity (%)", min: 10, max: 100, step: 5, unit: "%" }
+          { key: "hxPolarity", label: "Bond Polarity / Reactivity (%)", min: 10, max: 100, step: 5, unit: "%" }
         ],
         readouts: () => {
           const n = state.params.alkeneConc;
-          return [
-            ["Alkane Formula", `C${n}H${2*n+2}`],
-            ["Alkene Formula", `C${n}H${2*n}`]
-          ];
+          return [["Alkane Formula", `C${n}H${2*n+2}`], ["Alkene Formula", `C${n}H${2*n}`]];
         }
       };
     default:
@@ -1451,10 +1371,7 @@ function getSimConfig(id) {
         ],
         readouts: () => {
           const rf = (state.params.solventRatio / 120).toFixed(2);
-          return [
-            ["Est. Retardation (Rf)", `${rf}`],
-            ["Separation Regime", state.params.solventRatio > 50 ? "Fast Elution" : "Selective Retention"]
-          ];
+          return [["Est. Retardation (Rf)", `${rf}`], ["Separation Regime", state.params.solventRatio > 50 ? "Fast Elution" : "Selective Retention"]];
         }
       };
   }
@@ -1465,22 +1382,15 @@ function buildControlsForActiveSim() {
   document.getElementById("activeSimTitle").textContent = t[1];
   document.getElementById("activeSimBranch").textContent = t[3];
   document.getElementById("formulaBox").textContent = t[8];
-  document.getElementById("notesList").innerHTML = `
-    <li>${t[6]}</li>
-    <li>${t[7]}</li>
-    <li><strong>Application:</strong> ${t[10]}</li>
-  `;
+  document.getElementById("notesList").innerHTML = `<li>${t[6]}</li><li>${t[7]}</li><li><strong>Application:</strong> ${t[10]}</li>`;
   const cfg = getSimConfig(t[0]);
   const ctrlWrap = document.getElementById("dynamicControls");
-  ctrlWrap.innerHTML = cfg.sliders.map(s => {
-    const val = state.params[s.key];
-    return `
-      <div class="slider-row">
-        <label for="ctrl_${s.key}"><span>${s.label}</span><span id="val_${s.key}">${val}${s.unit}</span></label>
-        <input id="ctrl_${s.key}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${val}">
-      </div>
-    `;
-  }).join("");
+  ctrlWrap.innerHTML = cfg.sliders.map(s => `
+    <div class="slider-row">
+      <label for="ctrl_${s.key}"><span>${s.label}</span><span id="val_${s.key}">${state.params[s.key]}${s.unit}</span></label>
+      <input id="ctrl_${s.key}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${state.params[s.key]}">
+    </div>
+  `).join("");
   cfg.sliders.forEach(s => {
     const input = document.getElementById("ctrl_" + s.key);
     input.addEventListener("input", () => {
@@ -1494,8 +1404,7 @@ function buildControlsForActiveSim() {
 
 function updateReadouts() {
   const cfg = getSimConfig(state.activeSimId);
-  const items = cfg.readouts();
-  document.getElementById("readoutGrid").innerHTML = items.map(([k, v]) => `
+  document.getElementById("readoutGrid").innerHTML = cfg.readouts().map(([k, v]) => `
     <div class="readout-card"><small>${k}</small><strong>${v}</strong></div>
   `).join("");
 }
@@ -1511,34 +1420,20 @@ function drawHeroCanvas() {
   const w = c.width, h = c.height;
   ctx.clearRect(0, 0, w, h);
   const cx = w * 0.5, cy = h * 0.52;
-  const accent = getCssVar("--accent");
-  const accent2 = getCssVar("--accent-2");
-  const accent3 = getCssVar("--accent-3");
-  const muted = getCssVar("--muted");
+  const accent = getCssVar("--accent"), accent2 = getCssVar("--accent-2"), accent3 = getCssVar("--accent-3"), muted = getCssVar("--muted");
 
   for (let r = 1; r <= 3; r++) {
-    ctx.strokeStyle = muted;
-    ctx.globalAlpha = 0.25;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * 36, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.strokeStyle = muted; ctx.globalAlpha = 0.25;
+    ctx.beginPath(); ctx.arc(cx, cy, r * 36, 0, Math.PI * 2); ctx.stroke();
   }
   ctx.globalAlpha = 1;
-
-  ctx.fillStyle = accent3;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 13, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillStyle = accent3; ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2); ctx.fill();
 
   for (let i = 0; i < 3; i++) {
     const orbitR = (i + 1) * 36;
     const ang = state.simTime * (1.8 - i * 0.35) + i * 2.1;
-    const ex = cx + Math.cos(ang) * orbitR;
-    const ey = cy + Math.sin(ang) * orbitR;
     ctx.fillStyle = i % 2 === 0 ? accent : accent2;
-    ctx.beginPath();
-    ctx.arc(ex, ey, 6, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * orbitR, cy + Math.sin(ang) * orbitR, 6, 0, Math.PI * 2); ctx.fill();
   }
 }
 
@@ -1549,159 +1444,216 @@ function drawActiveSimulation() {
   const w = c.width, h = c.height;
   ctx.clearRect(0, 0, w, h);
 
-  const accent = getCssVar("--accent");
-  const accent2 = getCssVar("--accent-2");
-  const accent3 = getCssVar("--accent-3");
-  const accent4 = getCssVar("--accent-4");
-  const text = getCssVar("--text");
-  const muted = getCssVar("--muted");
-  const t = state.simTime;
+  const accent = getCssVar("--accent"), accent2 = getCssVar("--accent-2"), accent3 = getCssVar("--accent-3"), accent4 = getCssVar("--accent-4");
+  const text = getCssVar("--text"), muted = getCssVar("--muted"), t = state.simTime;
 
-  ctx.strokeStyle = muted;
-  ctx.globalAlpha = 0.12;
-  for (let x = 40; x < w; x += 60) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-  }
-  for (let y = 40; y < h; y += 60) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-  }
+  ctx.strokeStyle = muted; ctx.globalAlpha = 0.1;
+  for (let x = 40; x < w; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 40; y < h; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
   ctx.globalAlpha = 1;
 
   const id = state.activeSimId;
-  if (id === "atomic_structure") {
-    const cx = w * 0.42, cy = h * 0.52;
-    const n = state.params.nOrbit;
+  if (id === "basic_concepts") {
+    const moles = state.params.moles;
+    const boxW = 300, boxH = 220, bx = (w - boxW) / 2, by = 110;
+    ctx.strokeStyle = accent; ctx.lineWidth = 3;
+    ctx.strokeRect(bx, by, boxW, boxH);
+    const count = Math.round(moles * 10);
+    for (let i = 0; i < count; i++) {
+      const px = bx + 20 + ((i * 53 + Math.sin(t * 2 + i) * 18) % (boxW - 40));
+      const py = by + 20 + ((i * 41 + Math.cos(t * 2.2 + i) * 16) % (boxH - 40));
+      ctx.fillStyle = i % 2 === 0 ? accent2 : accent3;
+      ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = text; ctx.font = "bold 16px sans-serif";
+    ctx.fillText(`n = ${moles.toFixed(1)} mol  |  Mass = ${(moles * state.params.molarMass).toFixed(1)} g`, bx, by - 16);
+    ctx.fillStyle = muted; ctx.font = "13px sans-serif";
+    ctx.fillText(`Particles shown scale with moles (${(moles * 6.022).toFixed(2)} × 10²³ entities)`, bx, by + boxH + 28);
+  } else if (id === "atomic_structure") {
+    const cx = w * 0.4, cy = h * 0.52, n = state.params.nOrbit;
     for (let k = 1; k <= 5; k++) {
-      ctx.strokeStyle = k === n ? accent : muted;
-      ctx.globalAlpha = k === n ? 0.9 : 0.25;
-      ctx.lineWidth = k === n ? 2.4 : 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, k * 32, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = k === n ? accent : muted; ctx.globalAlpha = k === n ? 0.95 : 0.25;
+      ctx.lineWidth = k === n ? 2.5 : 1;
+      ctx.beginPath(); ctx.arc(cx, cy, k * 32, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    ctx.fillStyle = accent3;
-    ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#06101b";
-    ctx.font = "bold 12px sans-serif";
+    ctx.fillStyle = accent3; ctx.beginPath(); ctx.arc(cx, cy, 17, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#06101b"; ctx.font = "bold 12px sans-serif";
     ctx.fillText("+" + state.params.zNum, cx - 8, cy + 4);
+    const r = n * 32, ang = t * (2.6 / Math.sqrt(n));
+    ctx.fillStyle = accent2; ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 7, 0, Math.PI * 2); ctx.fill();
 
-    const r = n * 32;
-    const ang = t * (2.6 / Math.sqrt(n));
-    const ex = cx + Math.cos(ang) * r;
-    const ey = cy + Math.sin(ang) * r;
-    ctx.fillStyle = accent2;
-    ctx.beginPath(); ctx.arc(ex, ey, 7, 0, Math.PI * 2); ctx.fill();
-
-    const bx = w * 0.72;
+    const bx = w * 0.7;
     for (let k = 1; k <= 5; k++) {
       const ly = h * 0.82 - (1 - 1 / (k * k)) * 240;
-      ctx.strokeStyle = k === n ? accent2 : muted;
-      ctx.lineWidth = k === n ? 3 : 1.5;
+      ctx.strokeStyle = k === n ? accent2 : muted; ctx.lineWidth = k === n ? 3 : 1.5;
       ctx.beginPath(); ctx.moveTo(bx, ly); ctx.lineTo(bx + 150, ly); ctx.stroke();
-      ctx.fillStyle = text;
-      ctx.font = "12px monospace";
-      ctx.fillText(`n=${k}`, bx + 158, ly + 4);
+      ctx.fillStyle = text; ctx.font = "12px monospace"; ctx.fillText(`n=${k}`, bx + 158, ly + 4);
     }
+  } else if (id === "classification_periodicity") {
+    const p = state.params.periodPos;
+    const rad = 115 - p * 8;
+    const cx = 230, cy = h * 0.52;
+    ctx.strokeStyle = accent; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = accent3; ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < p; i++) {
+      const ang = t * 1.4 + (i * Math.PI * 2) / p;
+      ctx.fillStyle = accent2;
+      ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = text; ctx.font = "bold 14px sans-serif";
+    ctx.fillText(`Relative Radius: ${Math.round(210 - p * 13)} pm`, 145, 365);
+
+    const barX = 460, barY = 330, barH = p * 22;
+    ctx.fillStyle = accent4;
+    ctx.fillRect(barX, barY - barH, 90, barH);
+    ctx.fillStyle = text; ctx.font = "bold 13px sans-serif";
+    ctx.fillText("Ionization Energy", barX - 8, 355);
+    ctx.fillText(`${480 + p * 145} kJ/mol`, barX + 2, barY - barH - 12);
   } else if (id === "chemical_bonding") {
     const cx = w * 0.5, cy = h * 0.52;
-    const b = state.params.bondPairs;
-    const l = state.params.lonePairs;
-    const total = Math.max(2, b + l);
+    const b = state.params.bondPairs, l = state.params.lonePairs, total = Math.max(2, b + l);
     for (let i = 0; i < total; i++) {
-      const ang = (i * Math.PI * 2) / total + t * 0.35;
-      const isLone = i >= b;
-      const dist = isLone ? 75 : 125;
-      const lx = cx + Math.cos(ang) * dist;
-      const ly = cy + Math.sin(ang) * dist;
+      const ang = (i * Math.PI * 2) / total + t * 0.3;
+      const isLone = i >= b, dist = isLone ? 75 : 130;
+      const lx = cx + Math.cos(ang) * dist, ly = cy + Math.sin(ang) * dist;
       if (!isLone) {
-        ctx.strokeStyle = accent;
-        ctx.lineWidth = 4;
+        ctx.strokeStyle = accent; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(lx, ly); ctx.stroke();
-        ctx.fillStyle = accent2;
-        ctx.beginPath(); ctx.arc(lx, ly, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = accent2; ctx.beginPath(); ctx.arc(lx, ly, 19, 0, Math.PI * 2); ctx.fill();
       } else {
-        ctx.fillStyle = accent3;
-        ctx.beginPath(); ctx.ellipse(lx, ly, 14, 8, ang, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = accent3; ctx.beginPath(); ctx.ellipse(lx, ly, 15, 9, ang, 0, Math.PI * 2); ctx.fill();
       }
     }
-    ctx.fillStyle = accent4;
-    ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = accent4; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill();
   } else if (id === "thermodynamics") {
     const ox = 90, oy = h - 70, pw = w - 160, ph = h - 140;
-    ctx.strokeStyle = muted;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = muted; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(ox, 60); ctx.lineTo(ox, oy); ctx.lineTo(ox + pw, oy); ctx.stroke();
+    ctx.strokeStyle = accent2; ctx.globalAlpha = 0.3; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(ox, oy - ph * 0.5); ctx.lineTo(ox + pw, oy - ph * 0.5); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
 
-    const dH = state.params.deltaH;
-    const dS = state.params.deltaS;
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
+    const dH = state.params.deltaH, dS = state.params.deltaS;
+    ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.beginPath();
     for (let i = 0; i <= 60; i++) {
-      const frac = i / 60;
-      const tempSample = 200 + frac * 600;
-      const dg = dH - (tempSample * dS) / 1000;
-      const x = ox + frac * pw;
-      const y = oy - ph * 0.5 - (dg / 350) * (ph * 0.42);
+      const frac = i / 60, tempSample = 200 + frac * 600, dg = dH - (tempSample * dS) / 1000;
+      const x = ox + frac * pw, y = oy - ph * 0.5 - (dg / 350) * (ph * 0.42);
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
     const curFrac = Math.min(1, Math.max(0, (state.params.tempK - 200) / 600));
     const curDg = dH - (state.params.tempK * dS) / 1000;
-    const dotX = ox + curFrac * pw;
-    const dotY = oy - ph * 0.5 - (curDg / 350) * (ph * 0.42);
     ctx.fillStyle = curDg < 0 ? accent2 : accent3;
-    ctx.beginPath(); ctx.arc(dotX, dotY, 8, 0, Math.PI * 2); ctx.fill();
-  } else {
-    const count = 24;
-    const speedFactor = 0.6 + (state.params.pressureAtm || state.params.alkeneConc || state.params.solventRatio || 3) * 0.15;
-    for (let i = 0; i < count; i++) {
-      const baseX = ((i * 97 + t * 55 * speedFactor) % (w - 80)) + 40;
-      const baseY = ((i * 67 + Math.sin(t * 2 + i) * 35) % (h - 80)) + 40;
-      const isA = i % 2 === 0;
-      ctx.fillStyle = isA ? accent : accent2;
-      ctx.beginPath();
-      ctx.arc(baseX, baseY, isA ? 9 : 7, 0, Math.PI * 2);
-      ctx.fill();
+    ctx.beginPath(); ctx.arc(ox + curFrac * pw, oy - ph * 0.5 - (curDg / 350) * (ph * 0.42), 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = text; ctx.font = "13px sans-serif";
+    ctx.fillText("ΔG = 0 line", ox + 8, oy - ph * 0.5 - 8);
+  } else if (id === "equilibrium") {
+    const p = state.params.pressureAtm;
+    const rightFrac = Math.min(0.82, Math.max(0.18, 0.25 + p * 0.06));
+    const total = 24, nRight = Math.round(total * rightFrac), nLeft = total - nRight;
+    ctx.strokeStyle = muted; ctx.lineWidth = 2.5;
+    ctx.strokeRect(70, 95, 260, 240); ctx.strokeRect(430, 95, 260, 240);
+    ctx.fillStyle = text; ctx.font = "bold 15px sans-serif";
+    ctx.fillText(`Reactants (A): ${nLeft}`, 125, 80); ctx.fillText(`Products (B): ${nRight}`, 495, 80);
+    ctx.font = "bold 28px sans-serif"; ctx.fillStyle = accent2; ctx.fillText("⇌", 368, 225);
+
+    for (let i = 0; i < nLeft; i++) {
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(100 + ((i * 49 + Math.sin(t * 2 + i) * 18) % 200), 125 + ((i * 57 + Math.cos(t * 1.8 + i) * 16) % 180), 7, 0, Math.PI * 2); ctx.fill();
     }
+    for (let i = 0; i < nRight; i++) {
+      ctx.fillStyle = accent2;
+      ctx.beginPath(); ctx.arc(460 + ((i * 47 + Math.cos(t * 2.1 + i) * 18) % 200), 125 + ((i * 53 + Math.sin(t * 1.9 + i) * 16) % 180), 7, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (id === "redox_reactions") {
+    ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.strokeRect(90, 170, 190, 180);
+    ctx.strokeStyle = accent2; ctx.strokeRect(480, 170, 190, 180);
+    ctx.fillStyle = muted; ctx.fillRect(160, 130, 24, 150); ctx.fillRect(570, 130, 24, 150);
+    ctx.strokeStyle = accent3; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(172, 130); ctx.lineTo(172, 75); ctx.lineTo(582, 75); ctx.lineTo(582, 130); ctx.stroke();
+    ctx.strokeStyle = text; ctx.lineWidth = 10; ctx.globalAlpha = 0.25;
+    ctx.beginPath(); ctx.moveTo(240, 220); ctx.lineTo(520, 220); ctx.stroke(); ctx.globalAlpha = 1;
+    for (let i = 0; i < 6; i++) {
+      const f = ((t * (0.2 + state.params.cuConc * 0.04) + i / 6) % 1);
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(172 + f * 410, 75, 6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = text; ctx.font = "bold 14px sans-serif";
+    ctx.fillText("Anode (Oxidation: Zn)", 105, 378); ctx.fillText("Cathode (Reduction: Cu)", 485, 378);
+    ctx.fillText("e⁻ flow →", 345, 60);
+  } else if (id === "goc_principles") {
+    const cx = w * 0.5, cy = h * 0.52, R = 105;
+    ctx.strokeStyle = text; ctx.lineWidth = 4; ctx.beginPath();
+    for (let i = 0; i <= 6; i++) {
+      const a = (i * Math.PI) / 3 - Math.PI / 6;
+      const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    const deloc = state.params.hxPolarity / 100;
+    ctx.strokeStyle = accent2; ctx.lineWidth = 3 + deloc * 4;
+    ctx.setLineDash([12, 8]); ctx.lineDashOffset = -t * 38 * (0.4 + deloc);
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.62, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = text; ctx.font = "bold 14px sans-serif";
+    ctx.fillText(`Resonance Delocalization: ${state.params.hxPolarity}%`, cx - 120, 385);
+  } else if (id === "hydrocarbons") {
+    const n = state.params.alkeneConc;
+    const gap = Math.min(82, (w - 140) / Math.max(2, n));
+    const startX = (w - gap * (n - 1)) / 2;
+    for (let i = 0; i < n; i++) {
+      const x = startX + i * gap, y = h * 0.52 + (i % 2 === 0 ? -24 : 24) + Math.sin(t * 2 + i) * 6;
+      if (i < n - 1) {
+        const nx = startX + (i + 1) * gap, ny = h * 0.52 + ((i + 1) % 2 === 0 ? -24 : 24) + Math.sin(t * 2 + i + 1) * 6;
+        ctx.strokeStyle = i === 0 ? accent3 : accent; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
+        if (i === 0) { ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(nx, ny - 9); ctx.stroke(); }
+      }
+      ctx.fillStyle = accent2; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#06101b"; ctx.font = "bold 12px sans-serif"; ctx.fillText("C", x - 4, y + 4);
+    }
+    ctx.fillStyle = text; ctx.font = "bold 14px sans-serif";
+    ctx.fillText(`C${n}H${2*n} (1st Alkene double bond highlighted)`, 230, 365);
+  } else {
+    const flow = state.params.solventRatio / 100;
+    const sx = 280, sy = 60, sw = 200, sh = 310;
+    ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.strokeStyle = muted; ctx.lineWidth = 2;
+    ctx.fillRect(sx, sy, sw, sh); ctx.strokeRect(sx, sy, sw, sh);
+    const solventY = sy + sh - (sh - 30) * (0.25 + flow * 0.7 * ((Math.sin(t * 0.6) + 1) / 2));
+    ctx.strokeStyle = accent; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(sx, solventY); ctx.lineTo(sx + sw, solventY); ctx.stroke();
+    ctx.setLineDash([]);
+    const spots = [
+      { color: accent2, rf: 0.78, x: sx + 55 },
+      { color: accent3, rf: 0.52, x: sx + 100 },
+      { color: accent4, rf: 0.28, x: sx + 145 }
+    ];
+    spots.forEach(sp => {
+      const y = sy + sh - 20 - (sy + sh - solventY) * sp.rf * 0.9;
+      ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(sp.x, Math.max(sy + 18, y), 10, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = text; ctx.font = "bold 13px sans-serif";
+    ctx.fillText("Chromatography Strip (Rf separation)", 265, 395);
   }
 
-  ctx.fillStyle = text;
-  ctx.font = "13px sans-serif";
+  ctx.fillStyle = text; ctx.font = "13px sans-serif";
   ctx.fillText(`t = ${t.toFixed(1)} s`, 18, 26);
 }
 
 function renderPeriodicGrid() {
   const grid = document.getElementById("periodicGrid");
-  const posToEl = {};
-  posToEl["1-1"] = ELEMENTS[0];
-  posToEl["1-18"] = ELEMENTS[1];
-  posToEl["2-1"] = ELEMENTS[2];
-  posToEl["2-2"] = ELEMENTS[3];
-  for (let k = 0; k < 6; k++) posToEl[`2-${13 + k}`] = ELEMENTS[4 + k];
-  posToEl["3-1"] = ELEMENTS[10];
-  posToEl["3-2"] = ELEMENTS[11];
-  for (let k = 0; k < 6; k++) posToEl[`3-${13 + k}`] = ELEMENTS[12 + k];
+  const posToEl = { "1-1": ELEMENTS[0], "1-18": ELEMENTS[1], "2-1": ELEMENTS[2], "2-2": ELEMENTS[3], "3-1": ELEMENTS[10], "3-2": ELEMENTS[11] };
+  for (let k = 0; k < 6; k++) { posToEl[`2-${13 + k}`] = ELEMENTS[4 + k]; posToEl[`3-${13 + k}`] = ELEMENTS[12 + k]; }
   for (let col = 1; col <= 18; col++) posToEl[`4-${col}`] = ELEMENTS[18 + col - 1];
 
   let html = "";
   for (let row = 1; row <= 4; row++) {
     for (let col = 1; col <= 18; col++) {
       const el = posToEl[`${row}-${col}`];
-      if (!el) {
-        html += `<div></div>`;
-      } else {
-        const isActive = el[0] === state.selectedElementZ;
-        html += `
-          <div class="el-tile ${isActive ? "active" : ""}" onclick="selectElement(${el[0]})">
-            <span class="z">${el[0]}</span>
-            <span class="sym">${el[1]}</span>
-            <span class="nm">${el[2]}</span>
-          </div>
-        `;
-      }
+      html += el ? `<div class="el-tile ${el[0] === state.selectedElementZ ? "active" : ""}" onclick="selectElement(${el[0]})"><span class="z">${el[0]}</span><span class="sym">${el[1]}</span><span class="nm">${el[2]}</span></div>` : `<div></div>`;
     }
   }
   grid.innerHTML = html;
@@ -1733,8 +1685,23 @@ function selectElement(z) {
 }
 
 function renderQuiz() {
-  const item = QUIZ_ITEMS[state.quizIndex];
   const box = document.getElementById("quizContainer");
+  if (state.quizFinished) {
+    const pct = Math.round((state.quizScore / QUIZ_ITEMS.length) * 100);
+    const remark = pct === 100 ? "Excellent! You mastered all concepts." : pct >= 50 ? "Good job! Review the topics you missed and try again." : "Keep practicing! Use the animated simulations above to reinforce the concepts.";
+    box.innerHTML = `
+      <div class="result-card">
+        <span class="badge">Quiz Completed</span>
+        <div class="result-score">${state.quizScore} / ${QUIZ_ITEMS.length} (${pct}%)</div>
+        <p style="color:var(--muted);margin:0 0 18px;">${remark}</p>
+        <button class="btn primary" type="button" onclick="restartQuiz()">Restart Quiz</button>
+      </div>
+    `;
+    return;
+  }
+
+  const item = QUIZ_ITEMS[state.quizIndex];
+  const isLast = state.quizIndex === QUIZ_ITEMS.length - 1;
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <span class="badge">Question ${state.quizIndex + 1} of ${QUIZ_ITEMS.length}</span>
@@ -1753,13 +1720,15 @@ function renderQuiz() {
     </div>
     ${state.answered ? `<p style="font-size:13px;color:var(--accent-2);margin:10px 0 14px;">${item.exp}</p>` : ""}
     <div style="display:flex;gap:10px;">
-      <button class="btn-sm accent" type="button" onclick="nextQuizQuestion()">Next Question →</button>
+      <button class="btn-sm accent" type="button" onclick="nextQuizQuestion()" ${state.answered ? "" : "disabled"}>
+        ${isLast ? "View Final Result →" : "Next Question →"}
+      </button>
     </div>
   `;
 }
 
 function answerQuiz(idx) {
-  if (state.answered) return;
+  if (state.answered || state.quizFinished) return;
   state.answered = true;
   state.selectedOpt = idx;
   if (idx === QUIZ_ITEMS[state.quizIndex].ans) state.quizScore++;
@@ -1767,9 +1736,23 @@ function answerQuiz(idx) {
 }
 
 function nextQuizQuestion() {
+  if (!state.answered) return;
+  if (state.quizIndex >= QUIZ_ITEMS.length - 1) {
+    state.quizFinished = true;
+  } else {
+    state.quizIndex++;
+    state.answered = false;
+    state.selectedOpt = null;
+  }
+  renderQuiz();
+}
+
+function restartQuiz() {
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  state.quizFinished = false;
   state.answered = false;
   state.selectedOpt = null;
-  state.quizIndex = (state.quizIndex + 1) % QUIZ_ITEMS.length;
   renderQuiz();
 }
 
@@ -1847,11 +1830,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("saveProfileBtn").addEventListener("click", () => {
     const name = document.getElementById("studentNameInput").value.trim() || "Class XI Learner";
     const pin = document.getElementById("studentPinInput").value.trim();
-    const ok = safeStorageSet("chempulse_xi_profile", JSON.stringify({ name, hasPin: Boolean(pin), updatedAt: Date.now() }));
+    safeStorageSet("chempulse_xi_profile", JSON.stringify({ name, hasPin: Boolean(pin), updatedAt: Date.now() }));
     refreshProfileBadge();
-    document.getElementById("profileStatusMsg").textContent = ok
-      ? `Saved locally for ${name}.`
-      : `Profile updated in session for ${name} (storage restricted in this context).`;
+    closeModal("profileModal");
   });
 
   document.getElementById("checkBiometricBtn").addEventListener("click", async () => {
@@ -1893,9 +1874,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function frame(now) {
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
-    if (state.playing) {
-      state.simTime += dt * state.motionScale;
-    }
+    if (state.playing) state.simTime += dt * state.motionScale;
     drawHeroCanvas();
     drawActiveSimulation();
     requestAnimationFrame(frame);
