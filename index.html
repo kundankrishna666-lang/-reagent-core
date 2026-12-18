@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111e">
+<title>ChemPulse XI | Class 11 Chemistry Interactive & Animated Lab</title>
+<style>
+:root {
+  --bg: #07111e;
+  --bg-elev: #0c1a2d;
+  --card: #102238;
+  --card-2: #152b46;
+  --line: #233e5e;
+  --text: #eef6ff;
+  --muted: #9cb3cc;
+  --accent: #38bdf8;
+  --accent-2: #34d399;
+  --accent-3: #f59e0b;
+  --accent-4: #a78bfa;
+  --danger: #f87171;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+}
+[data-theme="emerald"] {
+  --bg: #061815;
+  --bg-elev: #0b241f;
+  --card: #0f302a;
+  --card-2: #143d35;
+  --line: #22544a;
+  --text: #ecfdf5;
+  --muted: #99c7b8;
+  --accent: #10b981;
+  --accent-2: #2dd4bf;
+  --accent-3: #fbbf24;
+  --accent-4: #60a5fa;
+}
+[data-theme="amber"] {
+  --bg: #171108;
+  --bg-elev: #23190c;
+  --card: #2e2110;
+  --card-2: #3b2a15;
+  --line: #594122;
+  --text: #fffbeb;
+  --muted: #d4be9a;
+  --accent: #f59e0b;
+  --accent-2: #fb7185;
+  --accent-3: #38bdf8;
+  --accent-4: #c084fc;
+}
+[data-theme="violet"] {
+  --bg: #110b22;
+  --bg-elev: #191133;
+  --card: #221745;
+  --card-2: #2d1e59;
+  --line: #432f7d;
+  --text: #f5f3ff;
+  --muted: #b7aadf;
+  --accent: #a78bfa;
+  --accent-2: #22d3ee;
+  --accent-3: #f472b6;
+  --accent-4: #34d399;
+}
+[data-theme="daylight"] {
+  --bg: #f1f6fb;
+  --bg-elev: #ffffff;
+  --card: #ffffff;
+  --card-2: #e7f0f8;
+  --line: #c6d7e8;
+  --text: #0f2235;
+  --muted: #4a6580;
+  --accent: #0284c7;
+  --accent-2: #059669;
+  --accent-3: #d97706;
+  --accent-4: #7c3aed;
+  --shadow: 0 14px 36px rgba(15, 34, 53, 0.1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 42%),
+              radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--accent-4) 14%, transparent), transparent 38%),
+              var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.scroll-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: color-mix(in srgb, var(--line) 45%, transparent);
+  z-index: 90;
+}
+.scroll-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  transition: width 0.08s linear;
+}
+.container {
+  width: min(1240px, 92%);
+  margin: 0 auto;
+}
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-4));
+  color: #06101b;
+  font-weight: 900;
+  font-size: 18px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.brand-title { font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+.brand-sub { font-size: 11px; color: var(--muted); display: block; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-links a, .nav-btn {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.nav-links a:hover, .nav-btn:hover {
+  color: var(--text);
+  background: var(--card);
+  border-color: var(--line);
+}
+.nav-btn.primary {
+  background: var(--accent);
+  color: #06121e;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.hero {
+  padding: 46px 0 34px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent-2) 16%, transparent);
+  color: var(--accent-2);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 38%, transparent);
+}
+.hero h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+}
+.grad-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p.lead {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 0 0 22px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #06121e;
+  border: none;
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.metric-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.metric-box strong {
+  display: block;
+  font-size: 20px;
+  color: var(--accent);
+}
+.metric-box span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-visual {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.hero-visual-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.section {
+  padding: 44px 0;
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.section-head h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3.4vw, 34px);
+  letter-spacing: -0.6px;
+}
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+}
+.chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.chip.active, .chip:hover {
+  background: var(--accent);
+  color: #06121e;
+  border-color: var(--accent);
+}
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.topic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.topic-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.topic-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.topic-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-weight: 800;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.topic-card h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.topic-hi {
+  font-size: 13px;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+.topic-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.topic-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-sm {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-sm.accent {
+  background: var(--accent);
+  color: #06121e;
+  border-color: var(--accent);
+}
+.lab-shell {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.lab-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.lab-tab {
+  white-space: nowrap;
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lab-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #06121e;
+  border-color: transparent;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+  align-items: start;
+}
+.canvas-panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+canvas.sim-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.controls-panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.slider-row {
+  margin-bottom: 14px;
+}
+.slider-row label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+.readout-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.readout-card small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.readout-card strong {
+  font-size: 15px;
+  color: var(--accent-2);
+}
+.formula-box {
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.notes-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.notes-list li { margin-bottom: 5px; }
+.periodic-wrap {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(36px, 1fr));
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.el-tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.el-tile:hover { transform: scale(1.06); border-color: var(--accent); }
+.el-tile.active { border-color: var(--accent); background: var(--card-2); box-shadow: 0 0 0 1px var(--accent); }
+.el-tile .z { font-size: 9px; color: var(--muted); display: block; }
+.el-tile .sym { font-size: 13px; font-weight: 800; display: block; }
+.el-tile .nm { font-size: 8px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.el-detail {
+  margin-top: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.quiz-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.opt-btn.correct { background: color-mix(in srgb, var(--accent-2) 24%, transparent); border-color: var(--accent-2); }
+.opt-btn.wrong { background: color-mix(in srgb, var(--danger) 22%, transparent); border-color: var(--danger); }
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 8, 18, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 80;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.modal-head h3 { margin: 0; font-size: 20px; }
+.close-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.float-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.float-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+footer {
+  padding: 28px 0 42px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .hero, .lab-grid { grid-template-columns: 1fr; }
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .hero-metrics, .readout-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-theme="ocean">
+<div class="scroll-track"><div class="scroll-fill" id="scrollFill"></div></div>
+
+<header class="topbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <div class="brand-badge">C₁₁</div>
+      <div>
+        <span class="brand-title" id="brandTitle">ChemPulse XI</span>
+        <small class="brand-sub" id="brandSub">Class 11 Chemistry Animated & Interactive Lab</small>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="#topics" id="navTopics">Topics</a>
+      <a href="#lab" id="navLab">Animations</a>
+      <a href="#periodic" id="navPeriodic">Periodic Lab</a>
+      <a href="#quiz" id="navQuiz">Practice</a>
+      <button class="nav-btn" id="openSettingsBtn" type="button">Settings</button>
+      <button class="nav-btn primary" id="openProfileBtn" type="button">Student Profile</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="container hero">
+    <div>
+      <span class="pill" id="heroPill">Class XI Chemistry • Interactive Animations & Models</span>
+      <h1 id="heroHeading">Visualize <span class="grad-text">Class 11 Chemistry</span> in Motion</h1>
+      <p class="lead" id="heroLead">
+        Explore atoms, chemical bonds, enthalpy, dynamic equilibrium, redox electron flow, organic mechanisms, and lab separation techniques through real-time animations and interactive models.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#lab" id="ctaStartLab">Open Animated Lab</a>
+        <a class="btn" href="#topics" id="ctaBrowseTopics">Browse All 10 Units</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box"><strong id="mUnits">10</strong><span id="mUnitsLbl">Core Class 11 Units</span></div>
+        <div class="metric-box"><strong id="mSims">10</strong><span id="mSimsLbl">Live Canvas Models</span></div>
+        <div class="metric-box"><strong id="mElements">36</strong><span id="mElementsLbl">Interactive Elements</span></div>
+        <div class="metric-box"><strong id="mLangs">4</strong><span id="mLangsLbl">UI Languages</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-top">
+        <span id="heroSimLabel">Live Preview: Bohr Orbit & Photon Transition</span>
+        <span id="heroProfileBadge">Guest Mode</span>
+      </div>
+      <canvas id="heroCanvas" class="sim-canvas" width="520" height="290"></canvas>
+    </div>
+  </section>
+
+  <section class="container section" id="topics">
+    <div class="section-head">
+      <div>
+        <h2 id="topicsTitle">Class 11 Chemistry Chapters & Models</h2>
+        <p id="topicsSub">Filter by branch or search any concept to open full theory notes or jump straight to its animation.</p>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <input class="search-input" id="topicSearch" type="search" placeholder="Search topic, formula, or Hindi/English keyword...">
+      <button class="chip active" data-branch="All" type="button">All</button>
+      <button class="chip" data-branch="Physical" type="button">Physical</button>
+      <button class="chip" data-branch="Inorganic" type="button">Inorganic</button>
+      <button class="chip" data-branch="Organic" type="button">Organic</button>
+      <button class="chip" data-branch="Analytical" type="button">Analytical</button>
+    </div>
+    <div class="topics-grid" id="topicsGrid"></div>
+  </section>
+
+  <section class="container section" id="lab">
+    <div class="section-head">
+      <div>
+        <h2 id="labTitle">Interactive Chemistry Simulation Workbench</h2>
+        <p id="labSub">Adjust parameters in real time and observe particles, energy curves, equilibrium shifts, and reaction steps.</p>
+      </div>
+    </div>
+    <div class="lab-shell">
+      <div class="lab-tabs" id="labTabs" role="tablist"></div>
+      <div class="lab-grid">
+        <div class="canvas-panel">
+          <canvas id="simCanvas" class="sim-canvas" width="760" height="430"></canvas>
+          <div class="sim-toolbar">
+            <div>
+              <strong id="activeSimTitle">Simulation</strong>
+              <span class="badge" id="activeSimBranch">Physical</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-sm accent" id="togglePlayBtn" type="button">Pause</button>
+              <button class="btn-sm" id="resetSimBtn" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls-panel">
+          <h3 id="ctrlHeading" style="margin:0 0 10px;font-size:17px;">Parameters & Live Readouts</h3>
+          <div id="dynamicControls"></div>
+          <div class="readout-grid" id="readoutGrid"></div>
+          <div class="formula-box" id="formulaBox"></div>
+          <ul class="notes-list" id="notesList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="periodic">
+    <div class="section-head">
+      <div>
+        <h2 id="periodicTitle">Interactive Periodic Explorer (Periods 1–4)</h2>
+        <p id="periodicSub">Click any element tile to inspect atomic number, symbol, electron configuration, block, and periodic behavior.</p>
+      </div>
+    </div>
+    <div class="periodic-wrap" id="periodicGrid"></div>
+    <div class="el-detail" id="elementDetail"></div>
+  </section>
+
+  <section class="container section" id="quiz">
+    <div class="section-head">
+      <div>
+        <h2 id="quizTitle">Concept Check Quiz</h2>
+        <p id="quizSub">Test your understanding of Class 11 Chemistry models and track your score locally.</p>
+      </div>
+    </div>
+    <div class="quiz-box" id="quizContainer"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+    <div>
+      <strong id="footerBrand">ChemPulse XI</strong> — <span id="footerNote">Interactive Class 11 Chemistry learning studio. Always cross-check exam numericals and textbooks.</span>
+    </div>
+    <button class="btn-sm" id="footerTopBtn" type="button">Back to Top ↑</button>
+  </div>
+</footer>
+
+<div class="float-dock" aria-label="Quick Navigation">
+  <button class="float-btn" id="dockTop" title="Scroll to Top" type="button">↑</button>
+  <button class="float-btn" id="dockLab" title="Jump to Lab" type="button">⚗</button>
+  <button class="float-btn" id="dockBottom" title="Scroll to Bottom" type="button">↓</button>
+</div>
+
+<!-- Topic Modal -->
+<div class="modal-backdrop" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="topicModalTitle">Topic Details</h3>
+      <button class="close-x" id="closeTopicModal" type="button">✕</button>
+    </div>
+    <div id="topicModalBody"></div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="settingsModalTitle">Appearance & Language Settings</h3>
+      <button class="close-x" id="closeSettingsModal" type="button">✕</button>
+    </div>
+    <div class="slider-row">
+      <label for="langSelect">Interface Language / भाषा</label>
+      <select id="langSelect" style="width:100%;padding:10px;border-radius:10px;background:var(--bg-elev);color:var(--text);border:1px solid var(--line);">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="hinglish">Hinglish (हिंदी + English)</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <label>Color Theme</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="themeButtons">
+        <button class="chip active" data-theme="ocean" type="button">Ocean Dark</button>
+        <button class="chip" data-theme="emerald" type="button">Emerald Lab</button>
+        <button class="chip" data-theme="amber" type="button">Amber Forge</button>
+        <button class="chip" data-theme="violet" type="button">Violet Orbit</button>
+        <button class="chip" data-theme="daylight" type="button">Daylight Slate</button>
+      </div>
+    </div>
+    <div class="slider-row">
+      <label for="motionScaleSelect">Animation Speed Scale</label>
+      <select id="motionScaleSelect" style="width:100%;padding:10px;border-radius:10px;background:var(--bg-elev);color:var(--text);border:1px solid var(--line);">
+        <option value="0.6">0.6x (Slow Study)</option>
+        <option value="1" selected>1.0x (Normal)</option>
+        <option value="1.5">1.5x (Fast)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="profileModalTitle">Local Student Profile</h3>
+      <button class="close-x" id="closeProfileModal" type="button">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">
+      Saved locally in your browser (<code>localStorage</code>) with optional passkey/biometric status check when supported by your device. No password is sent to any server.
+    </p>
+    <div class="slider-row">
+      <label for="studentNameInput">Student Name</label>
+      <input id="studentNameInput" type="text" placeholder="Enter your name" style="width:100%;padding:10px;border-radius:10px;background:var(--bg-elev);color:var(--text);border:1px solid var(--line);">
+    </div>
+    <div class="slider-row">
+      <label for="studentPinInput">4-Digit Local PIN (Optional)</label>
+      <input id="studentPinInput" type="password" maxlength="4" placeholder="e.g. 1108" style="width:100%;padding:10px;border-radius:10px;background:var(--bg-elev);color:var(--text);border:1px solid var(--line);">
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+      <button class="btn primary" id="saveProfileBtn" type="button">Save Profile</button>
+      <button class="btn" id="checkBiometricBtn" type="button">Check Device Biometric / Passkey</button>
+      <button class="btn" id="clearProfileBtn" type="button">Clear Local Data</button>
+    </div>
+    <p id="profileStatusMsg" style="font-size:13px;color:var(--accent-2);margin-top:12px;"></p>
+  </div>
+</div>
+
+<script>
+const TOPICS = [
+  [
+    "basic_concepts",
+    "Some Basic Concepts of Chemistry",
+    "रसायन विज्ञान की कुछ मूल अवधारणाएँ",
+    "Physical",
+    "Easy",
+    "⚛",
+    "Matter, laws of chemical combination, mole concept, molar mass, stoichiometry and limiting reagent.",
+    "पदार्थ, रासायनिक संयोजन के नियम, मोल अवधारणा, मोलर द्रव्यमान, स्टॉइकियोमेट्री और सीमांत अभिकर्मक।",
+    "n = m / M,  N = n × N_A,  Molarity (M) = n_solute / V_solution(L)",
+    "6.022 × 10²³ entities in 1 mole; mass conservation in balanced reactions.",
+    "Preparing molar salt solutions in lab and calculating yield from limiting reagents."
+  ],
+  [
+    "atomic_structure",
+    "Structure of Atom",
+    "परमाणु की संरचना",
+    "Physical",
+    "Easy",
+    "◎",
+    "Cathode/anode rays, Bohr model, de Broglie wavelength, Heisenberg uncertainty, quantum numbers and orbitals.",
+    "कैथोड/एनोड किरणें, बोर मॉडल, डी ब्रोग्ली तरंगदैर्ध्य, हाइजेनबर्ग अनिश्चितता, क्वांटम संख्याएँ और कक्षक।",
+    "E_n = -13.6 Z² / n² eV,  λ = h / (mv),  Δx · Δp ≥ h / (4π)",
+    "Quantized energy shells and probability clouds (s, p, d) rather than fixed rigid tracks.",
+    "Atomic emission spectra in streetlights, fireworks colors and electron shells."
+  ],
+  [
+    "classification_periodicity",
+    "Classification of Elements and Periodicity in Properties",
+    "तत्त्वों का वर्गीकरण और गुणधर्मों में आवर्तिता",
+    "Inorganic",
+    "Easy",
+    "▦",
+    "Modern periodic law, s, p, d, f blocks, atomic/ionic radius, ionization enthalpy, electron gain enthalpy and electronegativity.",
+    "आधुनिक आवर्त नियम, s, p, d, f ब्लॉक, परमाणु/आयनिक त्रिज्या, आयनन एन्थैल्पी, इलेक्ट्रॉन लब्धि एन्थैल्पी और विद्युत ऋणात्मकता।",
+    "Across period: Z_eff ↑, radius ↓, IE ↑; Down group: shells ↑, radius ↑, IE ↓",
+    "Effective nuclear charge and shielding govern periodic trends across periods and groups.",
+    "Predicting reactivity of alkali metals, halogens and noble gases."
+  ],
+  [
+    "chemical_bonding",
+    "Chemical Bonding and Molecular Structure",
+    "रासायनिक आबंधन तथा आण्विक संरचना",
+    "Inorganic",
+    "Advanced",
+    "⬡",
+    "Ionic, covalent and coordinate bonds, VSEPR shapes, hybridization (sp, sp², sp³), dipole moment and MOT bond order.",
+    "आयनिक, सहसंयोजक और उपसहसंयोजक बंध, VSEPR आकृतियाँ, संकरण, द्विध्रुव आघूर्ण और अणु कक्षक सिद्धांत।",
+    "Formal Charge = V - N - B/2,  Bond Order = (N_b - N_a) / 2,  μ = q × d",
+    "Electron-pair repulsion sets molecular geometry while orbital overlap forms sigma and pi bonds.",
+    "Water's bent polar shape, BF3 trigonal planar geometry and O2 paramagnetism."
+  ],
+  [
+    "thermodynamics",
+    "Chemical Thermodynamics",
+    "ऊष्मागतिकी",
+    "Physical",
+    "Advanced",
+    "♨",
+    "System, surroundings, internal energy, enthalpy, Hess's law, entropy and Gibbs free energy spontaneity.",
+    "तंत्र, परिवेश, आंतरिक ऊर्जा, एन्थैल्पी, हेस का नियम, एन्ट्रॉपी और गिब्स मुक्त ऊर्जा स्वतःस्फूर्तता।",
+    "ΔU = q + w,  ΔH = ΔU + Δn_gRT,  ΔG = ΔH - TΔS",
+    "ΔG < 0 indicates spontaneous process at constant T and P; energy and entropy balance.",
+    "Exothermic combustion, endothermic ice melting and phase change spontaneity."
+  ],
+  [
+    "equilibrium",
+    "Equilibrium",
+    "साम्यावस्था",
+    "Physical",
+    "Advanced",
+    "⚖",
+    "Dynamic chemical equilibrium, K_c and K_p, Le Chatelier's principle, ionic equilibrium, pH, buffers and K_sp.",
+    "गतिक रासायनिक साम्य, K_c और K_p, ली शातेलिए का नियम, आयनिक साम्य, pH, बफ़र और विलेयता गुणनफल।",
+    "Q_c vs K_c,  pH = -log₁₀[H⁺],  pH + pOH = 14 (at 298 K)",
+    "Forward and reverse rates equalize at equilibrium; shifts oppose imposed stress.",
+    "Ammonia synthesis pressure/temperature tuning, blood pH buffer and antacid neutralization."
+  ],
+  [
+    "redox_reactions",
+    "Redox Reactions",
+    "रेडॉक्स अभिक्रियाएँ",
+    "Physical",
+    "Easy",
+    "⚡",
+    "Oxidation number rules, oxidizing/reducing agents, disproportionation, redox balancing and electrochemical cells.",
+    "ऑक्सीकरण संख्या नियम, ऑक्सीकारक/अपचायक, असमानुपातन, रेडॉक्स संतुलन और विद्युत-रासायनिक सेल।",
+    "Oxidation = increase in O.N. (loss of e⁻); Reduction = decrease in O.N. (gain of e⁻)",
+    "Simultaneous electron transfer links oxidation half-reaction and reduction half-reaction.",
+    "Rusting of iron, bleaching action, batteries and respiration energy transfer."
+  ],
+  [
+    "goc_principles",
+    "Organic Chemistry — Some Basic Principles and Techniques",
+    "कार्बनिक रसायन — कुछ आधारभूत सिद्धांत तथा तकनीकें",
+    "Organic",
+    "Easy",
+    "⌬",
+    "Hybridization in carbon, IUPAC nomenclature, isomerism, inductive, resonance, hyperconjugation and reaction intermediates.",
+    "कार्बन में संकरण, IUPAC नामकरण, समावयवता, प्रेरणी, अनुनाद, अतिसंयुग्मन और अभिक्रिया मध्यवर्ती।",
+    "Degree of unsaturation (IHD) = C + 1 - (H + X - N)/2",
+    "Electronic displacement (+I/-I, +R/-R) and carbocation/carbanion stability guide reactivity.",
+    "Benzene resonance stability, acidity of carboxylic acids vs phenols and chromatography."
+  ],
+  [
+    "hydrocarbons",
+    "Hydrocarbons",
+    "हाइड्रोकार्बन",
+    "Organic",
+    "Advanced",
+    "◈",
+    "Alkanes conformation and free-radical halogenation, alkenes addition and Markovnikov rule, alkynes and aromaticity.",
+    "एल्केन संरूपण व मुक्त मूलक हैलोजनीकरण, एल्कीन योगात्मक अभिक्रिया व मार्कोनीकॉफ नियम, एल्काइन व ऐरोमैटिसिटी।",
+    "C_nH_{2n+2} (Alkane),  C_nH_{2n} (Alkene),  C_nH_{2n-2} (Alkyne)",
+    "Pi-electron density drives electrophilic addition in alkenes and substitution in arenes.",
+    "LPG/CNG fuels, polymer monomers like ethene/propene and aromatic solvents."
+  ],
+  [
+    "analytical_chemistry",
+    "Analytical & Lab Techniques (Volumetric, Qualitative & Purification)",
+    "विश्लेषणात्मक व प्रयोगशाला तकनीकें",
+    "Analytical",
+    "Creative",
+    "🧪",
+    "Acid-base titration equivalence, standard molar solutions, crystallization, distillation, extraction and chromatography.",
+    "अम्ल-क्षार अनुमापन समतुल्यता, मानक मोलर विलयन, क्रिस्टलन, आसवन, निष्कर्षण और क्रोमैटोग्राफी।",
+    "M_1 V_1 n_2 = M_2 V_2 n_1,  R_f = Distance traveled by solute / Distance by solvent",
+    "Stoichiometric mole ratio at endpoint and differential partitioning/adsorption separate mixtures.",
+    "Estimating concentration in lab titrations, separating ink pigments and purifying solids."
+  ]
+];
+
+const ELEMENTS = [
+  [1, "H", "Hydrogen", "1s¹", "1.008", "s-block", "Lightest element; forms covalent bonds and hydrogen bonding."],
+  [2, "He", "Helium", "1s²", "4.003", "s-block", "Noble gas with complete duplet; very high first ionization enthalpy."],
+  [3, "Li", "Lithium", "[He] 2s¹", "6.94", "s-block", "Alkali metal; strong reducing nature in solution due to hydration enthalpy."],
+  [4, "Be", "Beryllium", "[He] 2s²", "9.012", "s-block", "Alkaline earth metal; forms predominantly covalent compounds."],
+  [5, "B", "Boron", "[He] 2s² 2p¹", "10.81", "p-block", "Metalloid; electron-deficient compounds like BF₃ act as Lewis acids."],
+  [6, "C", "Carbon", "[He] 2s² 2p²", "12.011", "p-block", "Forms chains, rings, and single/double/triple bonds (catenation)."],
+  [7, "N", "Nitrogen", "[He] 2s² 2p³", "14.007", "p-block", "Half-filled 2p³ gives higher ionization energy than oxygen."],
+  [8, "O", "Oxygen", "[He] 2s² 2p⁴", "15.999", "p-block", "High electronegativity; O₂ is paramagnetic due to unpaired π* electrons."],
+  [9, "F", "Fluorine", "[He] 2s² 2p⁵", "18.998", "p-block", "Most electronegative element; strong oxidizing agent."],
+  [10, "Ne", "Neon", "[He] 2s² 2p⁶", "20.180", "p-block", "Monoatomic noble gas; used in discharge lamps."],
+  [11, "Na", "Sodium", "[Ne] 3s¹", "22.990", "s-block", "Soft alkali metal; low first ionization enthalpy."],
+  [12, "Mg", "Magnesium", "[Ne] 3s²", "24.305", "s-block", "Essential in chlorophyll; forms Mg²⁺ ions."],
+  [13, "Al", "Aluminum", "[Ne] 3s² 3p¹", "26.982", "p-block", "Amphoteric oxide (Al₂O₃); protective oxide layer."],
+  [14, "Si", "Silicon", "[Ne] 3s² 3p²", "28.085", "p-block", "Semiconductor network solid; tetrahedral SiO₄ units in silicates."],
+  [15, "P", "Phosphorus", "[Ne] 3s² 3p³", "30.974", "p-block", "Exists as white (P₄), red, and black allotropes."],
+  [16, "S", "Sulfur", "[Ne] 3s² 3p⁴", "32.06", "p-block", "Crown-shaped S₈ rings under standard conditions."],
+  [17, "Cl", "Chlorine", "[Ne] 3s² 3p⁵", "35.45", "p-block", "Most negative electron gain enthalpy among elements."],
+  [18, "Ar", "Argon", "[Ne] 3s² 3p⁶", "39.948", "p-block", "Inert atmosphere for welding and bulbs."],
+  [19, "K", "Potassium", "[Ar] 4s¹", "39.098", "s-block", "More reactive than sodium; larger atomic radius."],
+  [20, "Ca", "Calcium", "[Ar] 4s²", "40.078", "s-block", "Key component of limestone, bones, and hard water salts."],
+  [21, "Sc", "Scandium", "[Ar] 3d¹ 4s²", "44.956", "d-block", "First transition element; mainly +3 oxidation state."],
+  [22, "Ti", "Titanium", "[Ar] 3d² 4s²", "47.867", "d-block", "High strength-to-weight ratio and corrosion resistance."],
+  [23, "V", "Vanadium", "[Ar] 3d³ 4s²", "50.942", "d-block", "Exhibits multiple oxidation states from +2 to +5."],
+  [24, "Cr", "Chromium", "[Ar] 3d⁵ 4s¹", "51.996", "d-block", "Extra stability of half-filled 3d⁵ configuration."],
+  [25, "Mn", "Manganese", "[Ar] 3d⁵ 4s²", "54.938", "d-block", "Broad oxidation states up to +7 in permanganate."],
+  [26, "Fe", "Iron", "[Ar] 3d⁶ 4s²", "55.845", "d-block", "Ferromagnetic transition metal; hemoglobin oxygen carrier."],
+  [27, "Co", "Cobalt", "[Ar] 3d⁷ 4s²", "58.933", "d-block", "Used in alloys, pigments, and vitamin B₁₂."],
+  [28, "Ni", "Nickel", "[Ar] 3d⁸ 4s²", "58.693", "d-block", "Catalyst in hydrogenation of alkenes."],
+  [29, "Cu", "Copper", "[Ar] 3d¹⁰ 4s¹", "63.546", "d-block", "Full 3d¹⁰ subshell; reddish luster and high conductivity."],
+  [30, "Zn", "Zinc", "[Ar] 3d¹⁰ 4s²", "65.38", "d-block", "Filled 3d¹⁰4s²; primarily +2 oxidation state."],
+  [31, "Ga", "Gallium", "[Ar] 3d¹⁰ 4s² 4p¹", "69.723", "p-block", "Very low melting point (~29.8 °C); melts near hand warmth."],
+  [32, "Ge", "Germanium", "[Ar] 3d¹⁰ 4s² 4p²", "72.630", "p-block", "Metalloid semiconductor."],
+  [33, "As", "Arsenic", "[Ar] 3d¹⁰ 4s² 4p³", "74.922", "p-block", "Pnictogen metalloid."],
+  [34, "Se", "Selenium", "[Ar] 3d¹⁰ 4s² 4p⁴", "78.971", "p-block", "Photoconductive chalcogen."],
+  [35, "Br", "Bromine", "[Ar] 3d¹⁰ 4s² 4p⁵", "79.904", "p-block", "Liquid halogen at room temperature."],
+  [36, "Kr", "Krypton", "[Ar] 3d¹⁰ 4s² 4p⁶", "83.798", "p-block", "Heavy noble gas."]
+];
+
+const I18N = {
+  en: {
+    brandSub: "Class 11 Chemistry Animated & Interactive Lab",
+    navTopics: "Topics",
+    navLab: "Animations",
+    navPeriodic: "Periodic Lab",
+    navQuiz: "Practice",
+    heroPill: "Class XI Chemistry • Interactive Animations & Models",
+    heroLead: "Explore atoms, chemical bonds, enthalpy, dynamic equilibrium, redox electron flow, organic mechanisms, and lab separation techniques through real-time animations and interactive models.",
+    ctaStartLab: "Open Animated Lab",
+    ctaBrowseTopics: "Browse All 10 Units",
+    topicsTitle: "Class 11 Chemistry Chapters & Models",
+    topicsSub: "Filter by branch or search any concept to open full theory notes or jump straight to its animation.",
+    labTitle: "Interactive Chemistry Simulation Workbench",
+    labSub: "Adjust parameters in real time and observe particles, energy curves, equilibrium shifts, and reaction steps.",
+    ctrlHeading: "Parameters & Live Readouts",
+    periodicTitle: "Interactive Periodic Explorer (Periods 1–4)",
+    periodicSub: "Click any element tile to inspect atomic number, symbol, electron configuration, block, and periodic behavior.",
+    quizTitle: "Concept Check Quiz",
+    quizSub: "Test your understanding of Class 11 Chemistry models and track your score locally."
+  },
+  hi: {
+    brandSub: "कक्षा 11 रसायन विज्ञान एनिमेटेड और इंटरैक्टिव लैब",
+    navTopics: "टॉपिक्स",
+    navLab: "एनिमेशन",
+    navPeriodic: "आवर्त सारणी",
+    navQuiz: "अभ्यास",
+    heroPill: "कक्षा 11 रसायन • लाइव एनिमेशन और मॉडल्स",
+    heroLead: "परमाणु संरचना, रासायनिक आबंधन, ऊष्मागतिकी, साम्यावस्था, रेडॉक्स इलेक्ट्रॉन प्रवाह, कार्बनिक रसायन और पृथक्करण तकनीकों को एनिमेशन के साथ समझें।",
+    ctaStartLab: "एनिमेशन लैब खोलें",
+    ctaBrowseTopics: "सभी 10 अध्याय देखें",
+    topicsTitle: "कक्षा 11 रसायन विज्ञान अध्याय और मॉडल्स",
+    topicsSub: "शाखा चुनें या किसी भी अवधारणा को खोजें और नोट्स या सिमुलेशन खोलें।",
+    labTitle: "इंटरैक्टिव केमिस्ट्री सिमुलेशन वर्कबेंच",
+    labSub: "मान बदलें और कणों की गति, ऊर्जा वक्र, साम्य बदलाव व अभिक्रिया चरण देखें।",
+    ctrlHeading: "पैरामीटर और लाइव रीडिंग",
+    periodicTitle: "इंटरैक्टिव आवर्त सारणी एक्सप्लोरर (आवर्त 1–4)",
+    periodicSub: "किसी भी तत्व पर क्लिक करके परमाणु क्रमांक, विन्यास, ब्लॉक और गुण देखें।",
+    quizTitle: "अवधारणा जांच प्रश्नोत्तरी",
+    quizSub: "कक्षा 11 रसायन विज्ञान के मॉडल्स पर आधारित प्रश्नों से अभ्यास करें।"
+  },
+  hinglish: {
+    brandSub: "Class 11 Chemistry Animated & Interactive Lab (हिंदी + English)",
+    navTopics: "Topics",
+    navLab: "Animations",
+    navPeriodic: "Periodic Lab",
+    navQuiz: "Practice",
+    heroPill: "Class XI Chemistry • Live Animations & Visual Models",
+    heroLead: "Mole concept, Bohr atom, VSEPR geometry, Thermodynamics, Equilibrium, Redox, Hydrocarbons aur lab techniques ko live animations se samjhein.",
+    ctaStartLab: "Animation Lab Kholein",
+    ctaBrowseTopics: "Sabhi 10 Units Dekhein",
+    topicsTitle: "Class 11 Chemistry Chapters & Models",
+    topicsSub: "Branch filter karein ya topic search karke notes aur live animation open karein.",
+    labTitle: "Interactive Chemistry Simulation Workbench",
+    labSub: "Sliders badal kar live particles, energy curves, equilibrium shifts aur reactions dekhein.",
+    ctrlHeading: "Parameters & Live Readouts",
+    periodicTitle: "Interactive Periodic Explorer (Periods 1–4)",
+    periodicSub: "Kisi bhi element par click karke atomic number, configuration aur periodic trend dekhein.",
+    quizTitle: "Concept Check Quiz",
+    quizSub: "Class 11 Chemistry ke models aur concepts ka quick practice test dein."
+  },
+  es: {
+    brandSub: "Laboratorio Animado e Interactivo de Química — 11.º Grado",
+    navTopics: "Temas",
+    navLab: "Animaciones",
+    navPeriodic: "Tabla Periódica",
+    navQuiz: "Práctica",
+    heroPill: "Química 11.º • Animaciones y Modelos Interactivos",
+    heroLead: "Explora átomos, enlaces químicos, entalpía, equilibrio dinámico, reacciones redox, hidrocarburos y técnicas de laboratorio con animaciones en tiempo real.",
+    ctaStartLab: "Abrir Laboratorio",
+    ctaBrowseTopics: "Ver las 10 Unidades",
+    topicsTitle: "Capítulos y Modelos de Química",
+    topicsSub: "Filtra por rama o busca un concepto para ver teoría o abrir su simulación.",
+    labTitle: "Mesa de Simulación Química Interactiva",
+    labSub: "Ajusta parámetros en vivo y observa partículas, curvas energéticas y equilibrios.",
+    ctrlHeading: "Parámetros y Lecturas en Vivo",
+    periodicTitle: "Explorador Periódico Interactivo (Periodos 1–4)",
+    periodicSub: "Haz clic en un elemento para ver su número atómico, configuración y bloque.",
+    quizTitle: "Cuestionario de Conceptos",
+    quizSub: "Practica los modelos de Química de 11.º grado y guarda tu progreso local."
+  }
+};
+
+const QUIZ_ITEMS = [
+  {
+    q: "For a hydrogen-like species with atomic number Z, how does the energy of the nth Bohr orbit scale?",
+    opts: ["Proportional to Z² / n²", "Proportional to n² / Z²", "Independent of Z", "Proportional to Z × n"],
+    ans: 0,
+    exp: "In Bohr's model, E_n = -13.6 Z² / n² eV, so magnitude scales directly with Z² and inversely with n²."
+  },
+  {
+    q: "According to Le Chatelier's principle, increasing pressure on a gas equilibrium shifts the system toward:",
+    opts: ["More total gas moles", "Fewer total gas moles", "Higher activation energy", "Zero reaction rate"],
+    ans: 1,
+    exp: "Increasing pressure favors the side with fewer moles of gas to partially relieve the pressure increase."
+  },
+  {
+    q: "In a redox reaction, oxidation corresponds to:",
+    opts: ["Gain of electrons and decrease in oxidation number", "Loss of electrons and increase in oxidation number", "No change in oxidation state", "Absorption of neutrons"],
+    ans: 1,
+    exp: "Oxidation is loss of electrons (OIL), which increases the oxidation number of the oxidized species."
+  },
+  {
+    q: "Which molecular geometry is predicted by VSEPR for a central atom with 3 bonding pairs and 1 lone pair (like NH₃)?",
+    opts: ["Linear", "Trigonal planar", "Trigonal pyramidal", "Square planar"],
+    ans: 2,
+    exp: "Four electron domains (3 bond pairs + 1 lone pair) adopt a tetrahedral electron geometry and trigonal pyramidal molecular shape."
+  }
+];
+
+let state = {
+  lang: "en",
+  theme: "ocean",
+  motionScale: 1,
+  branch: "All",
+  search: "",
+  activeSimId: "atomic_structure",
+  playing: true,
+  simTime: 0,
+  selectedElementZ: 6,
+  quizIndex: 0,
+  quizScore: 0,
+  answered: false,
+  selectedOpt: null,
+  params: {
+    moles: 2.0,
+    molarMass: 18.0,
+    zNum: 1,
+    nOrbit: 2,
+    periodPos: 5,
+    lonePairs: 1,
+    bondPairs: 3,
+    deltaH: -120,
+    tempK: 300,
+    deltaS: -80,
+    pressureAtm: 2.0,
+    tempEquil: 400,
+    znConc: 1.0,
+    cuConc: 1.0,
+    alkeneConc: 5,
+    hxPolarity: 70,
+    solventRatio: 50
+  }
+};
+
+function safeStorageGet(key) {
+  try { return localStorage.getItem(key); } catch (_) { return null; }
+}
+function safeStorageSet(key, val) {
+  try { localStorage.setItem(key, val); return true; } catch (_) { return false; }
+}
+function safeStorageRemove(key) {
+  try { localStorage.removeItem(key); return true; } catch (_) { return false; }
+}
+
+function loadPrefs() {
+  try {
+    const saved = JSON.parse(safeStorageGet("chempulse_xi_state") || "{}");
+    if (saved.lang && I18N[saved.lang]) state.lang = saved.lang;
+    if (saved.theme) state.theme = saved.theme;
+    if (saved.motionScale) state.motionScale = Number(saved.motionScale) || 1;
+    if (saved.activeSimId && TOPICS.some(t => t[0] === saved.activeSimId)) state.activeSimId = saved.activeSimId;
+  } catch (_) {}
+  const motionSelect = document.getElementById("motionScaleSelect");
+  if (motionSelect) motionSelect.value = String(state.motionScale);
+  applyTheme(state.theme);
+  applyLang(state.lang);
+  refreshProfileBadge();
+}
+
+function savePrefs() {
+  safeStorageSet("chempulse_xi_state", JSON.stringify({
+    lang: state.lang,
+    theme: state.theme,
+    motionScale: state.motionScale,
+    activeSimId: state.activeSimId
+  }));
+}
+
+function applyTheme(theme) {
+  state.theme = theme;
+  document.body.setAttribute("data-theme", theme);
+  document.querySelectorAll("#themeButtons .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.theme === theme);
+  });
+  savePrefs();
+}
+
+function applyLang(lang) {
+  state.lang = I18N[lang] ? lang : "en";
+  const dict = I18N[state.lang];
+  Object.keys(dict).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = dict[id];
+  });
+  document.getElementById("langSelect").value = state.lang;
+  savePrefs();
+}
+
+function renderTopics() {
+  const grid = document.getElementById("topicsGrid");
+  const q = state.search.trim().toLowerCase();
+  const filtered = TOPICS.filter(t => {
+    const matchBranch = state.branch === "All" || t[3] === state.branch;
+    const blob = (t[1] + " " + t[2] + " " + t[3] + " " + t[6] + " " + t[7]).toLowerCase();
+    return matchBranch && (!q || blob.includes(q));
+  });
+  grid.innerHTML = filtered.map(t => `
+    <article class="topic-card">
+      <div>
+        <div class="topic-top">
+          <span class="topic-icon">${t[5]}</span>
+          <span class="badge">${t[3]} • ${t[4]}</span>
+        </div>
+        <h3 style="margin-top:10px;">${t[1]}</h3>
+        <div class="topic-hi">${t[2]}</div>
+        <p class="topic-desc" style="margin-top:8px;">${t[6]}</p>
+      </div>
+      <div class="topic-actions">
+        <button class="btn-sm accent" type="button" onclick="selectSim('${t[0]}', true)">Run Model</button>
+        <button class="btn-sm" type="button" onclick="openTopicModal('${t[0]}')">Theory & Notes</button>
+      </div>
+    </article>
+  `).join("") || `<p style="color:var(--muted);">No matching topics found.</p>`;
+}
+
+function openTopicModal(id) {
+  const t = TOPICS.find(x => x[0] === id);
+  if (!t) return;
+  document.getElementById("topicModalTitle").textContent = `${t[1]} (${t[2]})`;
+  document.getElementById("topicModalBody").innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <span class="badge">Branch: ${t[3]}</span>
+      <span class="badge">Level: ${t[4]}</span>
+    </div>
+    <p><strong>English Summary:</strong> ${t[6]}</p>
+    <p><strong>हिन्दी सारांश:</strong> ${t[7]}</p>
+    <div class="formula-box">Key Relations: ${t[8]}</div>
+    <p><strong>Core Concept Insight:</strong> ${t[9]}</p>
+    <p><strong>Real-Life / Lab Example:</strong> ${t[10]}</p>
+    <div style="margin-top:16px;display:flex;gap:10px;">
+      <button class="btn primary" type="button" onclick="closeModal('topicModal');selectSim('${t[0]}', true);">Open Interactive Animation</button>
+    </div>
+  `;
+  document.getElementById("topicModal").classList.add("open");
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove("open");
+}
+
+function renderLabTabs() {
+  const tabs = document.getElementById("labTabs");
+  tabs.innerHTML = TOPICS.map((t, idx) => `
+    <button class="lab-tab ${t[0] === state.activeSimId ? "active" : ""}" type="button" onclick="selectSim('${t[0]}', false)">
+      ${idx + 1}. ${t[1].split("—")[0].split("(")[0].trim()}
+    </button>
+  `).join("");
+}
+
+function selectSim(id, scrollToLab) {
+  state.activeSimId = id;
+  savePrefs();
+  renderLabTabs();
+  buildControlsForActiveSim();
+  if (scrollToLab) {
+    document.getElementById("lab").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function getSimConfig(id) {
+  switch (id) {
+    case "basic_concepts":
+      return {
+        sliders: [
+          { key: "moles", label: "Amount of Substance (n, mol)", min: 0.2, max: 5.0, step: 0.1, unit: " mol" },
+          { key: "molarMass", label: "Molar Mass (M, g/mol)", min: 2, max: 100, step: 1, unit: " g/mol" }
+        ],
+        readouts: () => {
+          const n = state.params.moles;
+          const M = state.params.molarMass;
+          const mass = n * M;
+          const particles = (n * 6.022).toFixed(2);
+          return [
+            ["Total Mass", `${mass.toFixed(1)} g`],
+            ["Entities", `${particles} × 10²³`]
+          ];
+        }
+      };
+    case "atomic_structure":
+      return {
+        sliders: [
+          { key: "zNum", label: "Nuclear Charge (Z)", min: 1, max: 6, step: 1, unit: "" },
+          { key: "nOrbit", label: "Principal Quantum Number (n)", min: 1, max: 5, step: 1, unit: "" }
+        ],
+        readouts: () => {
+          const Z = state.params.zNum;
+          const n = state.params.nOrbit;
+          const eV = (-13.6 * Z * Z) / (n * n);
+          const rPm = (52.9 * n * n) / Z;
+          return [
+            ["Orbital Energy", `${eV.toFixed(2)} eV`],
+            ["Orbit Radius", `${rPm.toFixed(1)} pm`]
+          ];
+        }
+      };
+    case "classification_periodicity":
+      return {
+        sliders: [
+          { key: "periodPos", label: "Position Across Period (1 = Left, 10 = Right)", min: 1, max: 10, step: 1, unit: "" }
+        ],
+        readouts: () => {
+          const p = state.params.periodPos;
+          const rad = (210 - p * 13).toFixed(0);
+          const ie = (480 + p * 145).toFixed(0);
+          return [
+            ["Rel. Atomic Radius", `${rad} pm`],
+            ["1st Ionization Trend", `${ie} kJ/mol`]
+          ];
+        }
+      };
+    case "chemical_bonding":
+      return {
+        sliders: [
+          { key: "bondPairs", label: "Bonding Electron Pairs", min: 2, max: 4, step: 1, unit: "" },
+          { key: "lonePairs", label: "Lone Electron Pairs", min: 0, max: 2, step: 1, unit: "" }
+        ],
+        readouts: () => {
+          const b = state.params.bondPairs;
+          const l = state.params.lonePairs;
+          const total = b + l;
+          const shape = total === 2 ? "Linear" : total === 3 ? (l ? "Bent" : "Trigonal Planar") : (l === 0 ? "Tetrahedral" : l === 1 ? "Trigonal Pyramidal" : "Bent");
+          return [
+            ["Steric Domains", `${total}`],
+            ["VSEPR Shape", shape]
+          ];
+        }
+      };
+    case "thermodynamics":
+      return {
+        sliders: [
+          { key: "deltaH", label: "Enthalpy Change ΔH (kJ/mol)", min: -250, max: 250, step: 10, unit: " kJ" },
+          { key: "tempK", label: "Temperature T (K)", min: 200, max: 800, step: 20, unit: " K" },
+          { key: "deltaS", label: "Entropy Change ΔS (J/mol·K)", min: -200, max: 200, step: 10, unit: " J/K" }
+        ],
+        readouts: () => {
+          const dG = state.params.deltaH - (state.params.tempK * state.params.deltaS) / 1000;
+          return [
+            ["Gibbs Free Energy ΔG", `${dG.toFixed(1)} kJ`],
+            ["Spontaneity", dG < 0 ? "Spontaneous" : "Non-spontaneous"]
+          ];
+        }
+      };
+    case "equilibrium":
+      return {
+        sliders: [
+          { key: "pressureAtm", label: "Applied Pressure (atm)", min: 0.5, max: 10, step: 0.5, unit: " atm" },
+          { key: "tempEquil", label: "Temperature (K)", min: 250, max: 700, step: 25, unit: " K" }
+        ],
+        readouts: () => {
+          const p = state.params.pressureAtm;
+          const shift = p > 4 ? "Favors Fewer Gas Moles" : p < 2 ? "Favors More Gas Moles" : "Balanced Shift";
+          return [
+            ["Pressure Effect", shift],
+            ["Temp Setting", `${state.params.tempEquil} K`]
+          ];
+        }
+      };
+    case "redox_reactions":
+      return {
+        sliders: [
+          { key: "znConc", label: "Anode Potential Drive (V)", min: 0.2, max: 2.0, step: 0.1, unit: " V" },
+          { key: "cuConc", label: "Electron Transfer Rate", min: 1, max: 10, step: 1, unit: "x" }
+        ],
+        readouts: () => [
+          ["Anode Process", "Oxidation (e⁻ loss)"],
+          ["Cathode Process", "Reduction (e⁻ gain)"]
+        ]
+      };
+    case "goc_principles":
+      return {
+        sliders: [
+          { key: "hxPolarity", label: "Conjugation / Inductive Delocalization (%)", min: 0, max: 100, step: 5, unit: "%" }
+        ],
+        readouts: () => [
+          ["Pi Delocalization", `${state.params.hxPolarity}%`],
+          ["Stability Effect", state.params.hxPolarity > 50 ? "High Resonance" : "Localized"]
+        ]
+      };
+    case "hydrocarbons":
+      return {
+        sliders: [
+          { key: "alkeneConc", label: "Carbon Chain Length (n)", min: 2, max: 8, step: 1, unit: " C" },
+          { key: "hxPolarity", label: "Electrophile Reactivity (%)", min: 10, max: 100, step: 5, unit: "%" }
+        ],
+        readouts: () => {
+          const n = state.params.alkeneConc;
+          return [
+            ["Alkane Formula", `C${n}H${2*n+2}`],
+            ["Alkene Formula", `C${n}H${2*n}`]
+          ];
+        }
+      };
+    default:
+      return {
+        sliders: [
+          { key: "solventRatio", label: "Mobile Phase Polarity / Flow (%)", min: 10, max: 95, step: 5, unit: "%" }
+        ],
+        readouts: () => {
+          const rf = (state.params.solventRatio / 120).toFixed(2);
+          return [
+            ["Est. Retardation (Rf)", `${rf}`],
+            ["Separation Regime", state.params.solventRatio > 50 ? "Fast Elution" : "Selective Retention"]
+          ];
+        }
+      };
+  }
+}
+
+function buildControlsForActiveSim() {
+  const t = TOPICS.find(x => x[0] === state.activeSimId) || TOPICS[0];
+  document.getElementById("activeSimTitle").textContent = t[1];
+  document.getElementById("activeSimBranch").textContent = t[3];
+  document.getElementById("formulaBox").textContent = t[8];
+  document.getElementById("notesList").innerHTML = `
+    <li>${t[6]}</li>
+    <li>${t[7]}</li>
+    <li><strong>Application:</strong> ${t[10]}</li>
+  `;
+  const cfg = getSimConfig(t[0]);
+  const ctrlWrap = document.getElementById("dynamicControls");
+  ctrlWrap.innerHTML = cfg.sliders.map(s => {
+    const val = state.params[s.key];
+    return `
+      <div class="slider-row">
+        <label for="ctrl_${s.key}"><span>${s.label}</span><span id="val_${s.key}">${val}${s.unit}</span></label>
+        <input id="ctrl_${s.key}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${val}">
+      </div>
+    `;
+  }).join("");
+  cfg.sliders.forEach(s => {
+    const input = document.getElementById("ctrl_" + s.key);
+    input.addEventListener("input", () => {
+      state.params[s.key] = Number(input.value);
+      document.getElementById("val_" + s.key).textContent = state.params[s.key] + s.unit;
+      updateReadouts();
+    });
+  });
+  updateReadouts();
+}
+
+function updateReadouts() {
+  const cfg = getSimConfig(state.activeSimId);
+  const items = cfg.readouts();
+  document.getElementById("readoutGrid").innerHTML = items.map(([k, v]) => `
+    <div class="readout-card"><small>${k}</small><strong>${v}</strong></div>
+  `).join("");
+}
+
+function getCssVar(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim() || "#38bdf8";
+}
+
+function drawHeroCanvas() {
+  const c = document.getElementById("heroCanvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+  const cx = w * 0.5, cy = h * 0.52;
+  const accent = getCssVar("--accent");
+  const accent2 = getCssVar("--accent-2");
+  const accent3 = getCssVar("--accent-3");
+  const muted = getCssVar("--muted");
+
+  for (let r = 1; r <= 3; r++) {
+    ctx.strokeStyle = muted;
+    ctx.globalAlpha = 0.25;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 36, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = accent3;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+  ctx.fill();
+
+  for (let i = 0; i < 3; i++) {
+    const orbitR = (i + 1) * 36;
+    const ang = state.simTime * (1.8 - i * 0.35) + i * 2.1;
+    const ex = cx + Math.cos(ang) * orbitR;
+    const ey = cy + Math.sin(ang) * orbitR;
+    ctx.fillStyle = i % 2 === 0 ? accent : accent2;
+    ctx.beginPath();
+    ctx.arc(ex, ey, 6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawActiveSimulation() {
+  const c = document.getElementById("simCanvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const accent = getCssVar("--accent");
+  const accent2 = getCssVar("--accent-2");
+  const accent3 = getCssVar("--accent-3");
+  const accent4 = getCssVar("--accent-4");
+  const text = getCssVar("--text");
+  const muted = getCssVar("--muted");
+  const t = state.simTime;
+
+  ctx.strokeStyle = muted;
+  ctx.globalAlpha = 0.12;
+  for (let x = 40; x < w; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = 40; y < h; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  const id = state.activeSimId;
+  if (id === "atomic_structure") {
+    const cx = w * 0.42, cy = h * 0.52;
+    const n = state.params.nOrbit;
+    for (let k = 1; k <= 5; k++) {
+      ctx.strokeStyle = k === n ? accent : muted;
+      ctx.globalAlpha = k === n ? 0.9 : 0.25;
+      ctx.lineWidth = k === n ? 2.4 : 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, k * 32, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = accent3;
+    ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#06101b";
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText("+" + state.params.zNum, cx - 8, cy + 4);
+
+    const r = n * 32;
+    const ang = t * (2.6 / Math.sqrt(n));
+    const ex = cx + Math.cos(ang) * r;
+    const ey = cy + Math.sin(ang) * r;
+    ctx.fillStyle = accent2;
+    ctx.beginPath(); ctx.arc(ex, ey, 7, 0, Math.PI * 2); ctx.fill();
+
+    const bx = w * 0.72;
+    for (let k = 1; k <= 5; k++) {
+      const ly = h * 0.82 - (1 - 1 / (k * k)) * 240;
+      ctx.strokeStyle = k === n ? accent2 : muted;
+      ctx.lineWidth = k === n ? 3 : 1.5;
+      ctx.beginPath(); ctx.moveTo(bx, ly); ctx.lineTo(bx + 150, ly); ctx.stroke();
+      ctx.fillStyle = text;
+      ctx.font = "12px monospace";
+      ctx.fillText(`n=${k}`, bx + 158, ly + 4);
+    }
+  } else if (id === "chemical_bonding") {
+    const cx = w * 0.5, cy = h * 0.52;
+    const b = state.params.bondPairs;
+    const l = state.params.lonePairs;
+    const total = Math.max(2, b + l);
+    for (let i = 0; i < total; i++) {
+      const ang = (i * Math.PI * 2) / total + t * 0.35;
+      const isLone = i >= b;
+      const dist = isLone ? 75 : 125;
+      const lx = cx + Math.cos(ang) * dist;
+      const ly = cy + Math.sin(ang) * dist;
+      if (!isLone) {
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(lx, ly); ctx.stroke();
+        ctx.fillStyle = accent2;
+        ctx.beginPath(); ctx.arc(lx, ly, 18, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = accent3;
+        ctx.beginPath(); ctx.ellipse(lx, ly, 14, 8, ang, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.fillStyle = accent4;
+    ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill();
+  } else if (id === "thermodynamics") {
+    const ox = 90, oy = h - 70, pw = w - 160, ph = h - 140;
+    ctx.strokeStyle = muted;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ox, 60); ctx.lineTo(ox, oy); ctx.lineTo(ox + pw, oy); ctx.stroke();
+
+    const dH = state.params.deltaH;
+    const dS = state.params.deltaS;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const frac = i / 60;
+      const tempSample = 200 + frac * 600;
+      const dg = dH - (tempSample * dS) / 1000;
+      const x = ox + frac * pw;
+      const y = oy - ph * 0.5 - (dg / 350) * (ph * 0.42);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    const curFrac = Math.min(1, Math.max(0, (state.params.tempK - 200) / 600));
+    const curDg = dH - (state.params.tempK * dS) / 1000;
+    const dotX = ox + curFrac * pw;
+    const dotY = oy - ph * 0.5 - (curDg / 350) * (ph * 0.42);
+    ctx.fillStyle = curDg < 0 ? accent2 : accent3;
+    ctx.beginPath(); ctx.arc(dotX, dotY, 8, 0, Math.PI * 2); ctx.fill();
+  } else {
+    const count = 24;
+    const speedFactor = 0.6 + (state.params.pressureAtm || state.params.alkeneConc || state.params.solventRatio || 3) * 0.15;
+    for (let i = 0; i < count; i++) {
+      const baseX = ((i * 97 + t * 55 * speedFactor) % (w - 80)) + 40;
+      const baseY = ((i * 67 + Math.sin(t * 2 + i) * 35) % (h - 80)) + 40;
+      const isA = i % 2 === 0;
+      ctx.fillStyle = isA ? accent : accent2;
+      ctx.beginPath();
+      ctx.arc(baseX, baseY, isA ? 9 : 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  ctx.fillStyle = text;
+  ctx.font = "13px sans-serif";
+  ctx.fillText(`t = ${t.toFixed(1)} s`, 18, 26);
+}
+
+function renderPeriodicGrid() {
+  const grid = document.getElementById("periodicGrid");
+  const posToEl = {};
+  posToEl["1-1"] = ELEMENTS[0];
+  posToEl["1-18"] = ELEMENTS[1];
+  posToEl["2-1"] = ELEMENTS[2];
+  posToEl["2-2"] = ELEMENTS[3];
+  for (let k = 0; k < 6; k++) posToEl[`2-${13 + k}`] = ELEMENTS[4 + k];
+  posToEl["3-1"] = ELEMENTS[10];
+  posToEl["3-2"] = ELEMENTS[11];
+  for (let k = 0; k < 6; k++) posToEl[`3-${13 + k}`] = ELEMENTS[12 + k];
+  for (let col = 1; col <= 18; col++) posToEl[`4-${col}`] = ELEMENTS[18 + col - 1];
+
+  let html = "";
+  for (let row = 1; row <= 4; row++) {
+    for (let col = 1; col <= 18; col++) {
+      const el = posToEl[`${row}-${col}`];
+      if (!el) {
+        html += `<div></div>`;
+      } else {
+        const isActive = el[0] === state.selectedElementZ;
+        html += `
+          <div class="el-tile ${isActive ? "active" : ""}" onclick="selectElement(${el[0]})">
+            <span class="z">${el[0]}</span>
+            <span class="sym">${el[1]}</span>
+            <span class="nm">${el[2]}</span>
+          </div>
+        `;
+      }
+    }
+  }
+  grid.innerHTML = html;
+  updateElementDetail();
+}
+
+function updateElementDetail() {
+  const el = ELEMENTS.find(x => x[0] === state.selectedElementZ) || ELEMENTS[5];
+  document.getElementById("elementDetail").innerHTML = `
+    <div>
+      <strong style="font-size:18px;color:var(--accent);">${el[2]} (${el[1]}) — Z = ${el[0]}</strong>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px;">${el[6]}</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <span class="badge">Config: ${el[3]}</span>
+      <span class="badge">Mass: ${el[4]} u</span>
+      <span class="badge">Block: ${el[5]}</span>
+    </div>
+  `;
+}
+
+function selectElement(z) {
+  state.selectedElementZ = z;
+  document.querySelectorAll("#periodicGrid .el-tile").forEach(tile => {
+    const zEl = tile.querySelector(".z");
+    tile.classList.toggle("active", zEl && Number(zEl.textContent) === z);
+  });
+  updateElementDetail();
+}
+
+function renderQuiz() {
+  const item = QUIZ_ITEMS[state.quizIndex];
+  const box = document.getElementById("quizContainer");
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="badge">Question ${state.quizIndex + 1} of ${QUIZ_ITEMS.length}</span>
+      <span class="badge">Score: ${state.quizScore} / ${QUIZ_ITEMS.length}</span>
+    </div>
+    <h3 style="margin:6px 0 14px;font-size:18px;">${item.q}</h3>
+    <div>
+      ${item.opts.map((o, idx) => {
+        let cls = "opt-btn";
+        if (state.answered) {
+          if (idx === item.ans) cls += " correct";
+          else if (idx === state.selectedOpt) cls += " wrong";
+        }
+        return `<button class="${cls}" type="button" onclick="answerQuiz(${idx})">${o}</button>`;
+      }).join("")}
+    </div>
+    ${state.answered ? `<p style="font-size:13px;color:var(--accent-2);margin:10px 0 14px;">${item.exp}</p>` : ""}
+    <div style="display:flex;gap:10px;">
+      <button class="btn-sm accent" type="button" onclick="nextQuizQuestion()">Next Question →</button>
+    </div>
+  `;
+}
+
+function answerQuiz(idx) {
+  if (state.answered) return;
+  state.answered = true;
+  state.selectedOpt = idx;
+  if (idx === QUIZ_ITEMS[state.quizIndex].ans) state.quizScore++;
+  renderQuiz();
+}
+
+function nextQuizQuestion() {
+  state.answered = false;
+  state.selectedOpt = null;
+  state.quizIndex = (state.quizIndex + 1) % QUIZ_ITEMS.length;
+  renderQuiz();
+}
+
+function refreshProfileBadge() {
+  try {
+    const prof = JSON.parse(safeStorageGet("chempulse_xi_profile") || "null");
+    document.getElementById("heroProfileBadge").textContent = prof && prof.name ? `Student: ${prof.name}` : "Guest Mode";
+    if (prof && prof.name) document.getElementById("studentNameInput").value = prof.name;
+  } catch (_) {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadPrefs();
+  renderTopics();
+  renderLabTabs();
+  buildControlsForActiveSim();
+  renderPeriodicGrid();
+  renderQuiz();
+
+  document.getElementById("topicSearch").addEventListener("input", e => {
+    state.search = e.target.value;
+    renderTopics();
+  });
+
+  document.querySelectorAll(".controls-bar .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".controls-bar .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      state.branch = chip.dataset.branch;
+      renderTopics();
+    });
+  });
+
+  document.getElementById("togglePlayBtn").addEventListener("click", () => {
+    state.playing = !state.playing;
+    document.getElementById("togglePlayBtn").textContent = state.playing ? "Pause" : "Play";
+  });
+
+  document.getElementById("resetSimBtn").addEventListener("click", () => {
+    state.simTime = 0;
+    drawActiveSimulation();
+  });
+
+  document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+    backdrop.addEventListener("click", e => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+    }
+  });
+
+  document.getElementById("openSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("open"));
+  document.getElementById("closeSettingsModal").addEventListener("click", () => closeModal("settingsModal"));
+  document.getElementById("closeTopicModal").addEventListener("click", () => closeModal("topicModal"));
+
+  document.getElementById("langSelect").addEventListener("change", e => applyLang(e.target.value));
+  document.querySelectorAll("#themeButtons .chip").forEach(btn => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+  });
+  document.getElementById("motionScaleSelect").addEventListener("change", e => {
+    state.motionScale = Number(e.target.value) || 1;
+    savePrefs();
+  });
+
+  document.getElementById("openProfileBtn").addEventListener("click", () => {
+    document.getElementById("profileStatusMsg").textContent = "";
+    document.getElementById("profileModal").classList.add("open");
+  });
+  document.getElementById("closeProfileModal").addEventListener("click", () => closeModal("profileModal"));
+
+  document.getElementById("saveProfileBtn").addEventListener("click", () => {
+    const name = document.getElementById("studentNameInput").value.trim() || "Class XI Learner";
+    const pin = document.getElementById("studentPinInput").value.trim();
+    const ok = safeStorageSet("chempulse_xi_profile", JSON.stringify({ name, hasPin: Boolean(pin), updatedAt: Date.now() }));
+    refreshProfileBadge();
+    document.getElementById("profileStatusMsg").textContent = ok
+      ? `Saved locally for ${name}.`
+      : `Profile updated in session for ${name} (storage restricted in this context).`;
+  });
+
+  document.getElementById("checkBiometricBtn").addEventListener("click", async () => {
+    const statusEl = document.getElementById("profileStatusMsg");
+    if (window.PublicKeyCredential && typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === "function") {
+      try {
+        const ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        statusEl.textContent = ok
+          ? "Platform biometric/passkey authenticator is available on this device."
+          : "No platform biometric authenticator detected; local profile/PIN remains ready.";
+      } catch (_) {
+        statusEl.textContent = "Biometric check could not complete in this context; local profile works normally.";
+      }
+    } else {
+      statusEl.textContent = "WebAuthn platform check not supported here; local profile works normally.";
+    }
+  });
+
+  document.getElementById("clearProfileBtn").addEventListener("click", () => {
+    safeStorageRemove("chempulse_xi_profile");
+    document.getElementById("studentNameInput").value = "";
+    document.getElementById("studentPinInput").value = "";
+    refreshProfileBadge();
+    document.getElementById("profileStatusMsg").textContent = "Local profile data cleared.";
+  });
+
+  document.getElementById("dockTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.getElementById("footerTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.getElementById("dockLab").addEventListener("click", () => document.getElementById("lab").scrollIntoView({ behavior: "smooth" }));
+  document.getElementById("dockBottom").addEventListener("click", () => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }));
+
+  window.addEventListener("scroll", () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+    document.getElementById("scrollFill").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }, { passive: true });
+
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    if (state.playing) {
+      state.simTime += dt * state.motionScale;
+    }
+    drawHeroCanvas();
+    drawActiveSimulation();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
