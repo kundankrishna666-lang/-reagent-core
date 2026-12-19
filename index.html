@@ -1882,9 +1882,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(frame);
 });
 </script>
-  <!-- ===== CHEMPULSE XI: 120+ SCIENTIFIC MODELS EXPANSION PACK ===== -->
-<!-- Paste this entire block right before </body> in your existing HTML file -->
-
+  <!-- ===== CHEMPULSE XI: 120+ INTERACTIVE SCIENTIFIC MODELS (v3 FULL LIVE TELEMETRY) ===== -->
 <style>
   #megaLabSection {
     padding: 44px 0;
@@ -1901,7 +1899,7 @@ document.addEventListener("DOMContentLoaded", () => {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     align-items: center;
   }
   .mega-search {
@@ -1924,12 +1922,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   .mega-layout {
     display: grid;
-    grid-template-columns: 310px 1fr;
+    grid-template-columns: 300px 1fr;
     gap: 18px;
     align-items: start;
   }
   .mega-list {
-    max-height: 490px;
+    max-height: 520px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -1964,8 +1962,9 @@ document.addEventListener("DOMContentLoaded", () => {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 10px;
-    background: var(--bg, #07111e);
+    border-radius: 12px;
+    background: #07111e;
+    border: 1px solid rgba(148,163,184,0.22);
   }
   .mega-meta-grid {
     display: grid;
@@ -1977,10 +1976,10 @@ document.addEventListener("DOMContentLoaded", () => {
     background: var(--card, #102238);
     border: 1px solid var(--line, #233e5e);
     border-radius: 10px;
-    padding: 10px;
+    padding: 10px 12px;
   }
-  .mega-stat small { display: block; font-size: 11px; color: var(--muted, #9cb3cc); }
-  .mega-stat strong { font-size: 14px; color: var(--accent-2, #34d399); }
+  .mega-stat small { display: block; font-size: 11px; color: var(--muted, #9cb3cc); margin-bottom: 2px; }
+  .mega-stat strong { font-size: 13.5px; color: var(--accent-2, #34d399); font-family: ui-monospace, monospace; }
   .mega-formula {
     margin-top: 10px;
     padding: 10px 12px;
@@ -1988,7 +1987,7 @@ document.addEventListener("DOMContentLoaded", () => {
     background: var(--card, #102238);
     border-radius: 8px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--text, #eef6ff);
   }
   @media (max-width: 900px) {
@@ -2000,34 +1999,35 @@ document.addEventListener("DOMContentLoaded", () => {
 <section class="container" id="megaLabSection">
   <div class="section-head">
     <div>
-      <h2>Scientific Sub-Models Atlas (<span id="megaCountBadge">120+</span> Interactive Simulations)</h2>
-      <p>Atomic Structure (Bohr, Orbitals, Quantum), IUPAC Nomenclature, VSEPR, MOT, Thermodynamics, Equilibrium, Redox & Hydrocarbons — live scientific models in one place.</p>
+      <h2>Scientific Sub-Models Atlas (<span id="megaCountBadge">120+</span> Live Telemetry Sims)</h2>
+      <p>Every model renders live values, velocity/rate indicators, curves, and formulas directly on the canvas.</p>
     </div>
   </div>
   <div class="mega-shell">
     <div class="mega-top-controls">
-      <input class="mega-search" id="megaSearch" type="search" placeholder="Search 120+ models (e.g., Lyman, sp3, Carboxylic, Entropy, Markovnikov, EDTA)...">
+      <input class="mega-search" id="megaSearch" type="search" placeholder="Search 120+ models (e.g., Lyman, Balmer, sp3, Carboxylic, Entropy, Markovnikov, VSEPR)...">
       <span class="badge" id="megaShowingLbl">Showing all</span>
     </div>
     <div class="mega-cat-bar" id="megaCatBar"></div>
     <div class="mega-layout">
       <div class="mega-list" id="megaList"></div>
       <div class="mega-stage">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
           <div>
-            <strong id="megaActiveTitle" style="font-size:17px;">Select a Scientific Model</strong>
+            <strong id="megaActiveTitle" style="font-size:16px;">Select a Scientific Model</strong>
             <span class="badge" id="megaActiveCat" style="margin-left:6px;">Atomic</span>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <label style="font-size:12px;color:var(--muted);">Param:</label>
-            <input type="range" id="megaParamSlider" min="1" max="10" step="1" value="5" style="width:120px;accent-color:var(--accent,#38bdf8);">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label id="megaParamLabel" style="font-size:12px;color:var(--muted,#9cb3cc);font-weight:600;">Param:</label>
+            <input type="range" id="megaParamSlider" min="1" max="10" step="1" value="5" style="width:130px;accent-color:var(--accent,#38bdf8);">
             <button class="btn-sm accent" id="megaPlayBtn" type="button">Pause</button>
+            <button class="btn-sm" id="megaResetBtn" type="button">Reset</button>
           </div>
         </div>
-        <canvas id="megaCanvas" width="760" height="360"></canvas>
+        <canvas id="megaCanvas" width="760" height="390"></canvas>
         <div class="mega-meta-grid">
           <div class="mega-stat"><small>Primary Equation / Rule</small><strong id="megaStatRule">—</strong></div>
-          <div class="mega-stat"><small>Live Parameter Value</small><strong id="megaStatVal">5</strong></div>
+          <div class="mega-stat"><small>Live Value & Rate / Velocity</small><strong id="megaStatVal">—</strong></div>
           <div class="mega-stat"><small>Physical Meaning</small><strong id="megaStatMeaning">—</strong></div>
         </div>
         <div class="mega-formula" id="megaFormulaBox">Select any model from the left list to inspect its scientific formula, diagram, and real-time animation.</div>
@@ -2046,99 +2046,70 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // 1. Atomic Structure & Bohr Series (28 models)
-  add("Atomic & Bohr", "Bohr Model: n=1 → n=2 Excitation", "bohr", "ΔE = 10.2 eV (Z=1)", "E_n = -13.6 Z²/n²", "UV absorption", { n1: 1, n2: 2 });
-  add("Atomic & Bohr", "Lyman Series (UV): n₂ → 1", "spectrum", "1/λ = R(1/1² - 1/n²)", "Ultraviolet region", "Transitions to K-shell", { n1: 1, color: "#a78bfa" });
-  add("Atomic & Bohr", "Balmer Series (Visible): n₂ → 2", "spectrum", "1/λ = R(1/2² - 1/n²)", "Visible spectrum", "Hα(656nm), Hβ(486nm)", { n1: 2, color: "#38bdf8" });
-  add("Atomic & Bohr", "Paschen Series (IR): n₂ → 3", "spectrum", "1/λ = R(1/3² - 1/n²)", "Near Infrared", "Transitions to M-shell", { n1: 3, color: "#f59e0b" });
-  add("Atomic & Bohr", "Brackett Series (IR): n₂ → 4", "spectrum", "1/λ = R(1/4² - 1/n²)", "Infrared region", "Transitions to N-shell", { n1: 4, color: "#fb7185" });
-  add("Atomic & Bohr", "Pfund Series (Far IR): n₂ → 5", "spectrum", "1/λ = R(1/5² - 1/n²)", "Far Infrared", "Transitions to O-shell", { n1: 5, color: "#f87171" });
+  // 1. Atomic Structure & Bohr Series
+  add("Atomic & Bohr", "Bohr Model: n=1 → n=2 Excitation", "bohr", "ΔE = 13.6·Z²·(1/n₁² - 1/n₂²) eV", "E_n = -13.6 Z²/n²", "UV absorption", { n1: 1, n2: 2, z: 1 });
+  add("Atomic & Bohr", "Lyman Series (UV): n₂ → 1", "spectrum", "1/λ = R(1/1² - 1/n₂²)", "Ultraviolet region", "Transitions to K-shell", { n1: 1, color: "#a78bfa" });
+  add("Atomic & Bohr", "Balmer Series (Visible): n₂ → 2", "spectrum", "1/λ = R(1/2² - 1/n₂²)", "Visible spectrum", "Hα(656nm), Hβ(486nm)", { n1: 2, color: "#38bdf8" });
+  add("Atomic & Bohr", "Paschen Series (IR): n₂ → 3", "spectrum", "1/λ = R(1/3² - 1/n₂²)", "Near Infrared", "Transitions to M-shell", { n1: 3, color: "#f59e0b" });
+  add("Atomic & Bohr", "Brackett Series (IR): n₂ → 4", "spectrum", "1/λ = R(1/4² - 1/n₂²)", "Infrared region", "Transitions to N-shell", { n1: 4, color: "#fb7185" });
+  add("Atomic & Bohr", "Pfund Series (Far IR): n₂ → 5", "spectrum", "1/λ = R(1/5² - 1/n₂²)", "Far Infrared", "Transitions to O-shell", { n1: 5, color: "#f87171" });
   for (let z = 1; z <= 6; z++) {
     add("Atomic & Bohr", `Hydrogen-like Ion Bohr Orbit (Z=${z})`, "bohr", `r_n = 52.9 n²/${z} pm`, `E₁ = ${(-13.6*z*z).toFixed(1)} eV`, `Nuclear pull scales with Z`, { n1: 1, n2: 3, z });
   }
   ["1s Spherical Orbital", "2s Orbital (1 Radial Node)", "3s Orbital (2 Radial Nodes)", "2p_x Dumbbell Orbital", "2p_y Dumbbell Orbital", "2p_z Dumbbell Orbital", "3d_xy Cloverleaf Orbital", "3d_xz Cloverleaf Orbital", "3d_yz Cloverleaf Orbital", "3d_x²-y² Orbital", "3d_z² Donut Orbital"].forEach((orb, idx) => {
-    add("Atomic & Bohr", `Quantum Orbital: ${orb}`, "orbital", "ψ(n,l,m) probability cloud", idx < 3 ? "l = 0 (spherical)" : idx < 6 ? "l = 1 (dumbbell)" : "l = 2 (cloverleaf)", "90% electron probability density", { orbType: idx < 3 ? "s" : idx < 6 ? "p" : "d", nodes: idx < 3 ? idx : 1 });
+    add("Atomic & Bohr", `Quantum Orbital: ${orb}`, "orbital", "ψ(n,l,m) probability cloud", idx < 3 ? "l = 0 (spherical)" : idx < 6 ? "l = 1 (dumbbell)" : "l = 2 (cloverleaf)", "90% electron probability", { orbType: idx < 3 ? "s" : idx < 6 ? "p" : "d", nodes: idx < 3 ? idx : 1 });
   });
   add("Atomic & Bohr", "de Broglie Standing Wave in Orbit", "wave", "2πr = nλ,  λ = h/(mv)", "Wave-particle duality", "Constructive interference", { waves: 4 });
-  add("Atomic & Bohr", "Heisenberg Uncertainty Wave Packet", "wave", "Δx · Δp ≥ h/(4π)", "Limit on precision", "Localized wave = broad momentum", { waves: 7 });
-  add("Atomic & Bohr", "Photoelectric Effect Threshold", "bohr", "K_max = hν - φ₀", "Work function φ₀", "Above threshold e⁻ ejects", { n1: 2, n2: 5 });
-  add("Atomic & Bohr", "Rutherford α-Scattering Hyperbola", "bohr", "b ∝ cot(θ/2)", "Dense +ve nucleus", "Most α pass straight", { n1: 1, n2: 4 });
+  add("Atomic & Bohr", "Heisenberg Uncertainty Wave Packet", "wave", "Δx · Δp ≥ h/(4π)", "Limit on precision", "Localized wave = broad p", { waves: 7 });
+  add("Atomic & Bohr", "Photoelectric Effect Threshold", "bohr", "K_max = hν - φ₀", "Work function φ₀", "Above threshold e⁻ ejects", { n1: 2, n2: 5, z: 1 });
+  add("Atomic & Bohr", "Rutherford α-Scattering Hyperbola", "bohr", "b ∝ cot(θ/2)", "Dense +ve nucleus", "Most α pass straight", { n1: 1, n2: 4, z: 2 });
   add("Atomic & Bohr", "Aufbau Filling Rule (n+l Energy)", "spectrum", "1s < 2s < 2p < 3s < 3p < 4s < 3d", "Lowest (n+l) fills first", "Subshell energy ordering", { n1: 2, color: "#34d399" });
 
-  // 2. IUPAC Nomenclature & Organic Structures (26 models)
-  const alkanes = [["Methane",1,"CH₄"],["Ethane",2,"C₂H₆"],["Propane",3,"C₃H₈"],["Butane",4,"C₄H₁₀"],["Pentane",5,"C₅H₁₂"],["Hexane",6,"C₆H₁₄"],["Heptane",7,"C₇H₁₆"],["Octane",8,"C₈H₁₈"]];
-  alkanes.forEach(([nm, c, fm]) => {
+  // 2. IUPAC Nomenclature & Organic Structures
+  [["Methane",1,"CH₄"],["Ethane",2,"C₂H₆"],["Propane",3,"C₃H₈"],["Butane",4,"C₄H₁₀"],["Pentane",5,"C₅H₁₂"],["Hexane",6,"C₆H₁₄"],["Heptane",7,"C₇H₁₆"],["Octane",8,"C₈H₁₈"]].forEach(([nm, c, fm]) => {
     add("IUPAC & Organic", `Alkane IUPAC: ${nm} (${fm})`, "chain", `Formula: ${fm} | Suffix: -ane`, "sp³ tetrahedral (109.5°)", "Single σ C–C backbone", { carbons: c, bond: 1, label: nm });
   });
-  const alkenes = [["Ethene",2,"C₂H₄"],["Propene",3,"C₃H₆"],["But-1-ene",4,"C₄H₈"],["Pent-2-ene",5,"C₅H₁₀"],["Hex-1-ene",6,"C₆H₁₂"]];
-  alkenes.forEach(([nm, c, fm]) => {
+  [["Ethene",2,"C₂H₄"],["Propene",3,"C₃H₆"],["But-1-ene",4,"C₄H₈"],["Pent-2-ene",5,"C₅H₁₀"],["Hex-1-ene",6,"C₆H₁₂"]].forEach(([nm, c, fm]) => {
     add("IUPAC & Organic", `Alkene IUPAC: ${nm} (${fm})`, "chain", `Formula: ${fm} | Suffix: -ene`, "sp² trigonal planar (120°)", "Contains C=C π-bond", { carbons: c, bond: 2, label: nm });
   });
-  const alkynes = [["Ethyne",2,"C₂H₂"],["Propyne",3,"C₃H₄"],["But-1-yne",4,"C₄H₆"],["But-2-yne",4,"C₄H₆"]];
-  alkynes.forEach(([nm, c, fm]) => {
+  [["Ethyne",2,"C₂H₂"],["Propyne",3,"C₃H₄"],["But-1-yne",4,"C₄H₆"],["But-2-yne",4,"C₄H₆"]].forEach(([nm, c, fm]) => {
     add("IUPAC & Organic", `Alkyne IUPAC: ${nm} (${fm})`, "chain", `Formula: ${fm} | Suffix: -yne`, "sp linear (180°)", "Contains C≡C triple bond", { carbons: c, bond: 3, label: nm });
   });
-  const fgroups = [
-    ["Alcohol (-OH)", "-ol", "Ethanol (CH₃CH₂OH)", "OH"],
-    ["Aldehyde (-CHO)", "-al", "Propanal (CH₃CH₂CHO)", "CHO"],
-    ["Ketone (-CO-)", "-one", "Propanone (CH₃COCH₃)", "CO"],
-    ["Carboxylic Acid (-COOH)", "-oic acid", "Ethanoic acid", "COOH"],
-    ["Ester (-COO-)", "-oate", "Methyl ethanoate", "COO"],
-    ["Amine (-NH₂)", "-amine", "Ethanamine", "NH₂"],
-    ["Nitrile (-CN)", "-nitrile", "Ethanenitrile", "CN"],
-    ["Amide (-CONH₂)", "-amide", "Ethanamide", "CONH₂"],
-    ["Haloalkane (-X)", "halo- prefix", "2-Chloropropane", "Cl"]
-  ];
-  fgroups.forEach(([nm, suf, ex, tag]) => {
+  [["Alcohol (-OH)","-ol","Ethanol (CH₃CH₂OH)","OH"],["Aldehyde (-CHO)","-al","Propanal","CHO"],["Ketone (-CO-)","-one","Propanone","CO"],["Carboxylic Acid (-COOH)","-oic acid","Ethanoic acid","COOH"],["Ester (-COO-)","-oate","Methyl ethanoate","COO"],["Amine (-NH₂)","-amine","Ethanamine","NH₂"],["Nitrile (-CN)","-nitrile","Ethanenitrile","CN"],["Amide (-CONH₂)","-amide","Ethanamide","CONH₂"],["Haloalkane (-X)","halo-","2-Chloropropane","Cl"]].forEach(([nm, suf, ex, tag]) => {
     add("IUPAC & Organic", `Functional Group: ${nm}`, "chain", `Suffix/Prefix: ${suf} | Ex: ${ex}`, "Priority order rule", `Reactive site: -${tag}`, { carbons: 4, bond: 1, label: tag, fg: tag });
   });
 
-  // 3. Chemical Bonding, VSEPR & MOT (18 models)
-  const vsepr = [
-    ["Linear (AB₂)", 2, 0, "180°", "BeCl₂, CO₂"],
-    ["Trigonal Planar (AB₃)", 3, 0, "120°", "BF₃, SO₃"],
-    ["Bent (AB₂E)", 2, 1, "<120°", "SO₂, O₃"],
-    ["Tetrahedral (AB₄)", 4, 0, "109.5°", "CH₄, CCl₄"],
-    ["Trigonal Pyramidal (AB₃E)", 3, 1, "107°", "NH₃, PCl₃"],
-    ["Bent / V-shape (AB₂E₂)", 2, 2, "104.5°", "H₂O, H₂S"],
-    ["Trigonal Bipyramidal (AB₅)", 5, 0, "90°, 120°", "PCl₅"],
-    ["See-Saw (AB₄E)", 4, 1, "<90°, <120°", "SF₄"],
-    ["T-Shaped (AB₃E₂)", 3, 2, "~90°", "ClF₃"],
-    ["Octahedral (AB₆)", 6, 0, "90°", "SF₆"],
-    ["Square Pyramidal (AB₅E)", 5, 1, "<90°", "BrF₅"],
-    ["Square Planar (AB₄E₂)", 4, 2, "90°", "XeF₄"]
-  ];
-  vsepr.forEach(([nm, bp, lp, ang, ex]) => {
-    add("Bonding & VSEPR", `VSEPR: ${nm}`, "vsepr", `Bond Angle: ${ang} | Ex: ${ex}`, `${bp} BP + ${lp} LP`, "Electron pair repulsion", { bp, lp });
+  // 3. Bonding, VSEPR & MOT
+  [["Linear (AB₂)",2,0,"180°","BeCl₂, CO₂"],["Trigonal Planar (AB₃)",3,0,"120°","BF₃, SO₃"],["Bent (AB₂E)",2,1,"<120°","SO₂, O₃"],["Tetrahedral (AB₄)",4,0,"109.5°","CH₄, CCl₄"],["Trigonal Pyramidal (AB₃E)",3,1,"107°","NH₃, PCl₃"],["Bent / V-shape (AB₂E₂)",2,2,"104.5°","H₂O, H₂S"],["Trigonal Bipyramidal (AB₅)",5,0,"90°, 120°","PCl₅"],["See-Saw (AB₄E)",4,1,"<90°, <120°","SF₄"],["T-Shaped (AB₃E₂)",3,2,"~90°","ClF₃"],["Octahedral (AB₆)",6,0,"90°","SF₆"],["Square Pyramidal (AB₅E)",5,1,"<90°","BrF₅"],["Square Planar (AB₄E₂)",4,2,"90°","XeF₄"]].forEach(([nm, bp, lp, ang, ex]) => {
+    add("Bonding & VSEPR", `VSEPR: ${nm}`, "vsepr", `Bond Angle: ${ang} | Ex: ${ex}`, `${bp} BP + ${lp} LP`, "LP–LP > LP–BP > BP–BP", { bp, lp, angle: ang });
   });
   ["H₂ (BO=1, Diamagnetic)", "He₂⁺ (BO=0.5, Paramagnetic)", "N₂ (BO=3, Diamagnetic)", "O₂ (BO=2, Paramagnetic)", "O₂⁻ (BO=1.5, Paramagnetic)", "CO (BO=3, Isoelectronic N₂)"].forEach(mo => {
     add("Bonding & VSEPR", `MOT Bond Order: ${mo}`, "spectrum", "BO = (N_b - N_a)/2", "MO filling diagram", "Magnetic & bond strength", { n1: 3, color: "#38bdf8" });
   });
 
-  // 4. Periodicity & Trends (10 models)
+  // 4. Periodicity
   ["Atomic Radius (Across Period)", "Atomic Radius (Down Group)", "Ionic Radius (Cation vs Parent)", "Ionic Radius (Anion vs Parent)", "1st Ionization Enthalpy Trend", "N vs O IE Anomaly (2p³)", "Electron Gain Enthalpy (Cl > F)", "Pauling Electronegativity", "Metallic Character Trend", "Acidic/Basic Oxide Trend"].forEach((tr, i) => {
-    add("Periodicity", tr, "bar", "Z_eff = Z - σ (shielding)", i % 2 === 0 ? "Increases left → right" : "Changes top → bottom", "Periodic law behavior", { trendDir: i % 2 === 0 ? 1 : -1 });
+    add("Periodicity", tr, "bar", "Z_eff = Z - σ (shielding)", i % 2 === 0 ? "Changes left → right" : "Changes top → bottom", "Periodic law behavior", { trendDir: i % 2 === 0 ? 1 : -1 });
   });
 
-  // 5. Thermodynamics & Equilibrium (18 models)
+  // 5. Thermodynamics & Equilibrium
   ["Isothermal Process (ΔT=0)", "Adiabatic Process (q=0)", "Isochoric Process (ΔV=0)", "Isobaric Process (ΔP=0)", "Exothermic ΔH < 0 Curve", "Endothermic ΔH > 0 Curve", "Gibbs Free Energy ΔG = ΔH - TΔS", "Hess's Law Cycle", "Entropy & Microstates (ΔS > 0)", "Carnot Efficiency Concept"].forEach((th, i) => {
-    add("Thermo & Equil", th, "graph", "ΔU = q + w | ΔG = ΔH - TΔS", i < 4 ? "PV / state path" : "Energy vs coordinate", "First & Second Laws", { mode: i });
+    add("Thermo & Equil", th, "graph", "ΔU = q + w | ΔG = ΔH - TΔS", i < 4 ? "PV / state path" : "Energy vs reaction path", "First & Second Laws", { mode: i, isExo: i === 4 });
   });
   ["Dynamic Equilibrium A ⇌ B", "Le Chatelier: High Pressure", "Le Chatelier: Temperature Shift", "Haber Process (N₂+3H₂⇌2NH₃)", "pH Scale (0–14 Logarithmic)", "Acid-Base Buffer Action", "Common Ion Effect", "Solubility Product (K_sp)"].forEach((eq, i) => {
     add("Thermo & Equil", eq, "equil", "Q_c vs K_c | pH = -log[H⁺]", "Opposes imposed stress", "Dynamic rate balance", { shift: (i % 3) - 1 });
   });
 
-  // 6. Redox & Electrochemistry (10 models)
+  // 6. Redox & Electrochemistry
   ["Daniell Cell (Zn-Cu)", "SHE Reference Electrode", "Oxidation Half-Cell (e⁻ loss)", "Reduction Half-Cell (e⁻ gain)", "Disproportionation (H₂O₂)", "Salt Bridge Ion Migration", "Iron Rusting Corrosion", "Electrolysis of Water", "Faraday First Law (m=ZIt)", "Redox Titration (KMnO₄)"].forEach((rx, i) => {
-    add("Redox & Lab", rx, "redox", "E°_cell = E°_cathode - E°_anode", "Simultaneous e⁻ transfer", "Chemical ↔ electrical energy", { idx: i });
+    add("Redox & Lab", rx, "redox", "E°_cell = E°_cathode - E°_anode", "Simultaneous e⁻ transfer", "Chemical ↔ electrical", { idx: i });
   });
 
-  // 7. Hydrocarbons, GOC & Analytical (14 models)
+  // 7. GOC & Analytical
   ["Benzene Resonance Delocalization", "Carbocation Stability (3°>2°>1°)", "Inductive Effect (+I / -I)", "Hyperconjugation (α-H)", "Markovnikov Rule Addition", "Peroxide (Anti-Markovnikov)", "Ethene Stereochemistry", "Cis-Trans Geometric Isomers", "Paper Chromatography (Rf)", "TLC Separation Strip", "Simple Distillation Setup", "Acid-Base Titration Curve", "Quantitative Estimation (Kjeldahl)", "Mole Concept Box (n = m/M)"].forEach((g, i) => {
     add("GOC & Analytical", g, i < 4 ? "ring" : i < 8 ? "chain" : i < 12 ? "chrom" : "equil", i < 4 ? "Electron delocalization" : i < 8 ? "Regio/stereoselectivity" : "Rf = d_solute / d_solvent", "Stability & separation", "Visual organic / lab model", { carbons: 4 + (i % 3), bond: i === 6 ? 2 : 1, label: "GOC" });
   });
 
-  // State & DOM
   let activeCat = "All";
   let searchText = "";
   let activeModel = MODELS[0];
@@ -2150,19 +2121,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const listEl = document.getElementById("megaList");
   const canvas = document.getElementById("megaCanvas");
   const ctx = canvas.getContext("2d");
+  const slider = document.getElementById("megaParamSlider");
 
   document.getElementById("megaCountBadge").textContent = MODELS.length;
 
+  function getParamLabel(rt) {
+    if (rt === "bohr" || rt === "spectrum") return "Energy Level (n₂ / Z):";
+    if (rt === "chain") return "Carbon Atoms / Vib:";
+    if (rt === "vsepr") return "Repulsion Scale:";
+    if (rt === "graph") return "Temperature / Ea:";
+    if (rt === "equil") return "Concentration Shift:";
+    if (rt === "chrom") return "Solvent Front Height:";
+    if (rt === "redox") return "Voltage / Current (I):";
+    return "Parameter:";
+  }
+
   function renderCatBar() {
-    catBar.innerHTML = cats.map(c => `
-      <button class="chip ${c === activeCat ? "active" : ""}" type="button" data-mcat="${c}">${c}</button>
-    `).join("");
+    catBar.innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? "active" : ""}" type="button" data-mcat="${c}">${c}</button>`).join("");
     catBar.querySelectorAll("button").forEach(b => {
-      b.addEventListener("click", () => {
-        activeCat = b.dataset.mcat;
-        renderCatBar();
-        renderList();
-      });
+      b.addEventListener("click", () => { activeCat = b.dataset.mcat; renderCatBar(); renderList(); });
     });
   }
 
@@ -2170,8 +2147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = searchText.trim().toLowerCase();
     const filtered = MODELS.filter(m => {
       const okCat = activeCat === "All" || m.cat === activeCat;
-      const blob = (m.title + " " + m.cat + " " + m.formula + " " + m.rule).toLowerCase();
-      return okCat && (!q || blob.includes(q));
+      return okCat && (!q || (m.title + " " + m.cat + " " + m.formula + " " + m.rule).toLowerCase().includes(q));
     });
     document.getElementById("megaShowingLbl").textContent = `Showing ${filtered.length} / ${MODELS.length}`;
     listEl.innerHTML = filtered.map(m => `
@@ -2183,10 +2159,53 @@ document.addEventListener("DOMContentLoaded", () => {
     listEl.querySelectorAll("button").forEach(b => {
       b.addEventListener("click", () => {
         activeModel = MODELS.find(x => x.id === b.dataset.mid) || MODELS[0];
+        simT = 0;
         updateMeta();
         renderList();
       });
     });
+  }
+
+  function computeLiveReadout() {
+    const p = Number(slider.value);
+    const rt = activeModel.renderType;
+    if (rt === "bohr" || rt === "spectrum") {
+      const n1 = activeModel.extra.n1 || 1;
+      const n2 = Math.max(n1 + 1, Math.min(7, n1 + Math.ceil(p / 2)));
+      const z = activeModel.extra.z || 1;
+      const dE = 13.6 * z * z * (1 / (n1 * n1) - 1 / (n2 * n2));
+      const nm = (1240 / dE).toFixed(0);
+      const vOrbit = (2.18 * z / n2).toFixed(2);
+      return `ΔE = ${dE.toFixed(2)} eV | λ ≈ ${nm} nm | v = ${vOrbit}×10⁶ m/s`;
+    }
+    if (rt === "vsepr") return `Angle: ${activeModel.extra.angle || "109.5°"} | Osc Rate: ${(0.25 + p * 0.03).toFixed(2)} rad/s`;
+    if (rt === "chrom") {
+      const rate = (p * 1.4).toFixed(1);
+      return `Solvent Front: ${p * 10}% | Capillary v = ${rate} mm/s`;
+    }
+    if (rt === "redox") {
+      const I = (p * 0.5).toFixed(1);
+      const drift = (0.14 + p * 0.04).toFixed(2);
+      return `I = ${I} A | e⁻ Drift Rate = ${drift}x`;
+    }
+    if (rt === "graph") {
+      const df = (simT * (0.16 + p * 0.02)) % 1;
+      const slope = ((0.45 - df) * p * 12).toFixed(1);
+      return `Ea Factor: ${p}x | Curve Slope (dE/dx) = ${slope}`;
+    }
+    if (rt === "equil") {
+      const rateF = (0.8 + p * 0.15).toFixed(2);
+      return `Rate(f) = ${rateF} | Shift = ${(p - 5) >= 0 ? "+" : ""}${p - 5}`;
+    }
+    if (rt === "wave") {
+      const vWave = (90 + p * 14).toFixed(0);
+      return `Wave Speed v = ${vWave} px/s | Param = ${p}`;
+    }
+    if (rt === "chain" || rt === "ring") {
+      const freq = (1.5 + p * 0.25).toFixed(2);
+      return `Vib/Deloc Rate = ${freq} Hz | Param = ${p}`;
+    }
+    return `Live Param = ${p} | Sim Rate = ${(0.5 + p * 0.1).toFixed(1)}x`;
   }
 
   function updateMeta() {
@@ -2195,140 +2214,163 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("megaStatRule").textContent = activeModel.rule;
     document.getElementById("megaStatMeaning").textContent = activeModel.meaning;
     document.getElementById("megaFormulaBox").textContent = activeModel.formula;
-    document.getElementById("megaStatVal").textContent = document.getElementById("megaParamSlider").value;
+    document.getElementById("megaParamLabel").textContent = getParamLabel(activeModel.renderType);
+    document.getElementById("megaStatVal").textContent = computeLiveReadout();
   }
 
-  function cssVar(n, fb) {
-    return getComputedStyle(document.body).getPropertyValue(n).trim() || fb;
+  function drawGrid(w, h) {
+    ctx.strokeStyle = "rgba(148,163,184,0.12)";
+    ctx.lineWidth = 1;
+    for (let x = 40; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 40; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
   }
 
   function draw() {
     const w = canvas.width, h = canvas.height;
-    const p = Number(document.getElementById("megaParamSlider").value);
-    const accent = cssVar("--accent", "#38bdf8");
-    const accent2 = cssVar("--accent-2", "#34d399");
-    const accent3 = cssVar("--accent-3", "#f59e0b");
-    const accent4 = cssVar("--accent-4", "#a78bfa");
-    const text = cssVar("--text", "#eef6ff");
-    const muted = cssVar("--muted", "#9cb3cc");
+    const p = Number(slider.value);
+    const accent = "#38bdf8", accent2 = "#34d399", accent3 = "#f59e0b", accent4 = "#a78bfa", text = "#f1f5f9", muted = "#94a3b8";
 
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = muted; ctx.globalAlpha = 0.08;
-    for (let x = 40; x < w; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 40; y < h; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#07111e";
+    ctx.fillRect(0, 0, w, h);
+    drawGrid(w, h);
 
     const rt = activeModel.renderType;
-    const cx = w * 0.5, cy = h * 0.52;
+    const cx = w * 0.5, cy = h * 0.56;
 
     if (rt === "bohr" || rt === "spectrum") {
-      const shells = Math.min(6, Math.max(2, Math.round(p / 2) + 2));
-      for (let k = 1; k <= shells; k++) {
-        ctx.strokeStyle = k === (activeModel.extra.n1 || 1) ? accent2 : muted;
-        ctx.globalAlpha = k === (activeModel.extra.n1 || 1) ? 0.9 : 0.3;
-        ctx.lineWidth = k === (activeModel.extra.n1 || 1) ? 2.5 : 1.2;
-        ctx.beginPath(); ctx.arc(cx - 120, cy, k * 24, 0, Math.PI * 2); ctx.stroke();
+      const n1 = activeModel.extra.n1 || 1;
+      const n2 = Math.max(n1 + 1, Math.min(6, n1 + Math.ceil(p / 2)));
+      const z = activeModel.extra.z || 1;
+      const dE = 13.6 * z * z * (1 / (n1 * n1) - 1 / (n2 * n2));
+      const vOrbit = (2.18 * z / n2).toFixed(2);
+      const bx = 220;
+      for (let k = 1; k <= 6; k++) {
+        ctx.strokeStyle = k === n1 ? accent2 : k === n2 ? accent3 : "rgba(148,163,184,0.35)";
+        ctx.lineWidth = (k === n1 || k === n2) ? 2.5 : 1.1;
+        ctx.beginPath(); ctx.arc(bx, cy, k * 23, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = accent3; ctx.beginPath(); ctx.arc(cx - 120, cy, 12, 0, Math.PI * 2); ctx.fill();
-      const ang = simT * 2;
-      const r = shells * 24;
-      ctx.fillStyle = activeModel.extra.color || accent;
-      ctx.beginPath(); ctx.arc(cx - 120 + Math.cos(ang) * r, cy + Math.sin(ang) * r, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = accent3; ctx.beginPath(); ctx.arc(bx, cy, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#07111e"; ctx.font = "bold 11px sans-serif"; ctx.fillText("+", bx - 4, cy + 4);
 
-      // Right side spectral lines
-      const sx = w * 0.58;
-      ctx.strokeStyle = muted; ctx.strokeRect(sx, 70, 260, 220);
-      for (let i = 0; i < 6; i++) {
-        const lx = sx + 28 + i * 38;
-        const pulse = 0.4 + 0.6 * Math.abs(Math.sin(simT * 2 + i));
-        ctx.strokeStyle = activeModel.extra.color || accent;
-        ctx.globalAlpha = pulse;
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(lx, 85); ctx.lineTo(lx, 275); ctx.stroke();
+      const ang = simT * (3.2 / n2);
+      const r = n2 * 23;
+      const ex = bx + Math.cos(ang) * r, ey = cy + Math.sin(ang) * r;
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = text; ctx.font = "11px monospace";
+      ctx.fillText(`v = ${vOrbit}e6 m/s`, bx - 45, cy + 150);
+
+      const sx = 430;
+      ctx.strokeStyle = muted; ctx.lineWidth = 1.5; ctx.strokeRect(sx, 62, 290, 250);
+      ctx.fillStyle = text; ctx.font = "bold 12px monospace"; ctx.fillText("Energy Transition Diagram", sx + 48, 84);
+      for (let k = 1; k <= 5; k++) {
+        const y = 288 - (1 - 1 / (k * k)) * 180;
+        ctx.strokeStyle = k === n1 ? accent2 : k === n2 ? accent3 : muted;
+        ctx.lineWidth = (k === n1 || k === n2) ? 3 : 1.2;
+        ctx.beginPath(); ctx.moveTo(sx + 40, y); ctx.lineTo(sx + 250, y); ctx.stroke();
+        ctx.fillStyle = text; ctx.font = "11px monospace"; ctx.fillText(`n=${k}`, sx + 10, y + 4);
       }
-      ctx.globalAlpha = 1;
+      const yTop = 288 - (1 - 1 / (Math.min(5, n2) ** 2)) * 180;
+      const yBot = 288 - (1 - 1 / (Math.min(5, n1) ** 2)) * 180;
+      const pulseY = yTop + ((simT * 80) % Math.max(10, yBot - yTop));
+      ctx.strokeStyle = activeModel.extra.color || accent; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(sx + 145, yTop); ctx.lineTo(sx + 145, yBot); ctx.stroke();
+      ctx.fillStyle = activeModel.extra.color || accent;
+      ctx.beginPath(); ctx.arc(sx + 145, pulseY, 5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = text; ctx.font = "12px monospace";
-      ctx.fillText("Spectral Emission Lines", sx + 45, 315);
+      ctx.fillText(`ΔE = ${dE.toFixed(2)} eV`, sx + 165, (yTop + yBot) / 2);
     } else if (rt === "orbital") {
       const type = activeModel.extra.orbType;
       if (type === "s") {
-        const r = 45 + p * 8 + Math.sin(simT * 2) * 5;
-        ctx.fillStyle = accent; ctx.globalAlpha = 0.28;
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1; ctx.strokeStyle = accent; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        const r = 45 + p * 8 + Math.sin(simT * 2.5) * 4;
+        ctx.fillStyle = "rgba(56,189,248,0.28)"; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
       } else if (type === "p") {
         for (let s = -1; s <= 1; s += 2) {
-          ctx.fillStyle = s > 0 ? accent : accent3; ctx.globalAlpha = 0.45;
-          ctx.beginPath(); ctx.ellipse(cx + s * 65, cy, 62, 34 + p, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = s > 0 ? "rgba(56,189,248,0.5)" : "rgba(245,158,11,0.5)";
+          ctx.beginPath(); ctx.ellipse(cx + s * 68, cy, 62, 30 + p * 1.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = text; ctx.font = "bold 18px sans-serif"; ctx.fillText(s > 0 ? "+" : "−", cx + s * 68 - 5, cy + 6);
         }
-        ctx.globalAlpha = 1;
       } else {
         for (let i = 0; i < 4; i++) {
-          const a = i * Math.PI / 2 + Math.PI / 4 + simT * 0.25;
-          ctx.fillStyle = i % 2 === 0 ? accent2 : accent4; ctx.globalAlpha = 0.45;
-          ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * 65, cy + Math.sin(a) * 65, 52, 26, a, 0, Math.PI * 2); ctx.fill();
+          const a = i * Math.PI / 2 + Math.PI / 4 + simT * 0.2;
+          ctx.fillStyle = i % 2 === 0 ? "rgba(52,211,153,0.5)" : "rgba(167,139,250,0.5)";
+          ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * 68, cy + Math.sin(a) * 68, 52, 24 + p, a, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.globalAlpha = 1;
       }
-      ctx.fillStyle = text; ctx.font = "13px sans-serif";
-      ctx.fillText("90% Electron Probability Cloud", cx - 95, h - 24);
+      ctx.fillStyle = text; ctx.font = "12px monospace";
+      ctx.fillText(`90% Probability Surface (ψ²) | Osc = ${(0.2 + p * 0.05).toFixed(2)} rad/s`, 24, h - 20);
     } else if (rt === "wave") {
-      const waves = activeModel.extra.waves || p;
+      const waves = Math.max(2, Math.round(p * 0.8));
+      const vWave = 90 + p * 14;
       ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.beginPath();
-      for (let x = 60; x < w - 60; x += 4) {
-        const y = cy + Math.sin((x - 60) / (w - 120) * Math.PI * 2 * waves - simT * 3) * (40 + p * 4);
+      for (let x = 60; x < w - 60; x += 3) {
+        const y = cy + Math.sin((x - 60) / (w - 120) * Math.PI * 2 * waves - simT * 3) * (40 + p * 3.5);
         if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
+      const px = 60 + ((simT * vWave) % (w - 120));
+      const py = cy + Math.sin((px - 60) / (w - 120) * Math.PI * 2 * waves - simT * 3) * (40 + p * 3.5);
+      ctx.fillStyle = accent3; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = text; ctx.font = "12px monospace";
+      ctx.fillText(`n = ${waves} waves | Phase v = ${vWave} px/s`, 60, h - 20);
     } else if (rt === "chain") {
-      const n = Math.min(8, Math.max(2, activeModel.extra.carbons || p));
+      const n = Math.min(8, Math.max(2, activeModel.extra.carbons || Math.ceil(p * 0.8)));
       const b = activeModel.extra.bond || 1;
-      const gap = Math.min(78, (w - 180) / Math.max(1, n - 1));
+      const gap = Math.min(78, (w - 200) / Math.max(1, n - 1));
       const x0 = (w - gap * (n - 1)) / 2;
+      const freq = (1.5 + p * 0.25).toFixed(2);
       for (let i = 0; i < n; i++) {
-        const x = x0 + i * gap, y = cy + (i % 2 === 0 ? -22 : 22) + Math.sin(simT * 2 + i) * 4;
+        const x = x0 + i * gap, y = cy + (i % 2 === 0 ? -24 : 24) + Math.sin(simT * (1.5 + p * 0.25) + i) * 3.5;
         if (i < n - 1) {
-          const nx = x0 + (i + 1) * gap, ny = cy + ((i + 1) % 2 === 0 ? -22 : 22) + Math.sin(simT * 2 + i + 1) * 4;
+          const nx = x0 + (i + 1) * gap, ny = cy + ((i + 1) % 2 === 0 ? -24 : 24) + Math.sin(simT * (1.5 + p * 0.25) + i + 1) * 3.5;
           ctx.strokeStyle = i === 0 && b > 1 ? accent3 : accent; ctx.lineWidth = 4;
           ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
           if (i === 0 && b >= 2) { ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(nx, ny - 9); ctx.stroke(); }
           if (i === 0 && b === 3) { ctx.beginPath(); ctx.moveTo(x, y + 9); ctx.lineTo(nx, ny + 9); ctx.stroke(); }
         }
-        ctx.fillStyle = accent2; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#06101b"; ctx.font = "bold 12px sans-serif"; ctx.fillText("C", x - 4, y + 4);
+        ctx.fillStyle = accent2; ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#06101b"; ctx.font = "bold 12px sans-serif"; ctx.fillText("C" + (i + 1), x - 7, y + 4);
       }
       if (activeModel.extra.fg) {
-        ctx.fillStyle = accent3; ctx.font = "bold 16px sans-serif";
-        ctx.fillText("— " + activeModel.extra.fg, x0 + (n - 1) * gap + 24, cy + 6);
+        ctx.fillStyle = accent3; ctx.font = "bold 17px monospace";
+        ctx.fillText("— " + activeModel.extra.fg, x0 + (n - 1) * gap + 26, cy + 8);
       }
+      ctx.fillStyle = text; ctx.font = "12px monospace";
+      ctx.fillText(`Bond Vibration Rate = ${freq} Hz | Carbons = ${n}`, 24, h - 20);
     } else if (rt === "vsepr") {
       const bp = activeModel.extra.bp || 3, lp = activeModel.extra.lp || 0;
       const tot = bp + lp;
+      const angVel = (0.25 + p * 0.03).toFixed(2);
       for (let i = 0; i < tot; i++) {
-        const a = (i * Math.PI * 2) / tot + simT * 0.25;
+        const a = (i * Math.PI * 2) / tot + simT * Number(angVel);
         const isL = i >= bp;
-        const d = isL ? 72 : 118;
+        const d = (isL ? 72 : 118) + (p - 5) * 3;
         const tx = cx + Math.cos(a) * d, ty = cy + Math.sin(a) * d;
         if (!isL) {
-          ctx.strokeStyle = accent; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke();
+          ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke();
           ctx.fillStyle = accent2; ctx.beginPath(); ctx.arc(tx, ty, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#07111e"; ctx.font = "bold 11px sans-serif"; ctx.fillText("BP", tx - 7, ty + 4);
         } else {
-          ctx.fillStyle = accent3; ctx.beginPath(); ctx.ellipse(tx, ty, 14, 8, a, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = accent3; ctx.beginPath(); ctx.ellipse(tx, ty, 16, 9, a, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = text; ctx.font = "11px monospace"; ctx.fillText("LP", tx - 6, ty - 14);
         }
       }
       ctx.fillStyle = accent4; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = text; ctx.font = "12px monospace";
+      ctx.fillText(`Angle: ${activeModel.extra.angle || "109.5°"} | Rotation ω = ${angVel} rad/s`, 20, h - 20);
     } else if (rt === "bar") {
       for (let i = 0; i < 8; i++) {
-        const bh = activeModel.extra.trendDir > 0 ? 40 + i * 24 : 210 - i * 20;
+        const bh = activeModel.extra.trendDir > 0 ? 45 + i * 24 : 215 - i * 20;
         const x = 110 + i * 70;
         ctx.fillStyle = i === Math.min(7, p - 1) ? accent3 : accent;
-        ctx.fillRect(x, h - 60 - bh, 42, bh);
+        ctx.fillRect(x, h - 62 - bh, 42, bh);
+        ctx.fillStyle = text; ctx.font = "11px monospace"; ctx.fillText(`#${i + 1}`, x + 12, h - 44);
       }
+      ctx.fillStyle = text; ctx.font = "12px monospace";
+      ctx.fillText(`Selected Element #${Math.min(8, p)} | Step Delta = ${(activeModel.extra.trendDir * 24)} units`, 110, h - 18);
     } else if (rt === "ring") {
-      const R = 90;
+      const R = 95;
+      const delocSpeed = 20 + p * 6;
       ctx.strokeStyle = text; ctx.lineWidth = 4; ctx.beginPath();
       for (let i = 0; i <= 6; i++) {
         const a = (i * Math.PI) / 3 - Math.PI / 6;
@@ -2336,67 +2378,86 @@ document.addEventListener("DOMContentLoaded", () => {
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      ctx.strokeStyle = accent2; ctx.lineWidth = 4; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -simT * 36;
-      ctx.beginPath(); ctx.arc(cx, cy, R * 0.62, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.strokeStyle = accent2; ctx.lineWidth = 4; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -simT * delocSpeed;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.62, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = text; ctx.font = "12px monospace";
+      ctx.fillText(`π-Electron Delocalization Speed = ${delocSpeed} px/s`, 24, h - 20);
     } else if (rt === "redox") {
-      ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.strokeRect(100, 140, 170, 150);
-      ctx.strokeStyle = accent2; ctx.strokeRect(490, 140, 170, 150);
+      ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.strokeRect(100, 142, 170, 155);
+      ctx.strokeStyle = accent2; ctx.strokeRect(490, 142, 170, 155);
       ctx.strokeStyle = accent3; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(185, 140); ctx.lineTo(185, 70); ctx.lineTo(575, 70); ctx.lineTo(575, 140); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(185, 142); ctx.lineTo(185, 74); ctx.lineTo(575, 74); ctx.lineTo(575, 142); ctx.stroke();
+      const spd = 0.14 + p * 0.04;
       for (let i = 0; i < 6; i++) {
-        const f = (simT * 0.28 + i / 6) % 1;
-        ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(185 + f * 390, 70, 6, 0, Math.PI * 2); ctx.fill();
+        const f = (simT * spd + i / 6) % 1;
+        ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(185 + f * 390, 74, 6, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = text; ctx.font = "bold 13px sans-serif";
-      ctx.fillText("Anode (-)", 150, 315); ctx.fillText("Cathode (+)", 540, 315); ctx.fillText("e⁻ flow →", 350, 56);
+      ctx.fillText("Anode (−) Ox", 140, 322); ctx.fillText("Cathode (+) Red", 520, 322);
+      ctx.fillText(`e⁻ flow → (I = ${(p * 0.5).toFixed(1)} A | v = ${(spd * 180).toFixed(0)} px/s)`, 270, 56);
     } else if (rt === "chrom") {
-      ctx.strokeStyle = muted; ctx.lineWidth = 2; ctx.strokeRect(290, 45, 180, 270);
-      const fy = 65 + (1 - p / 10) * 140;
+      ctx.strokeStyle = muted; ctx.lineWidth = 2; ctx.strokeRect(290, 50, 180, 270);
+      const fy = 68 + (1 - p / 10) * 140;
       ctx.strokeStyle = accent; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(290, fy); ctx.lineTo(470, fy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = accent; ctx.font = "11px monospace"; ctx.fillText("Solvent Front", 482, fy + 4);
       [[accent2, 0.8], [accent3, 0.55], [accent4, 0.3]].forEach(([col, rf], i) => {
-        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(335 + i * 45, 295 - (295 - fy) * rf, 9, 0, Math.PI * 2); ctx.fill();
+        const sy = 296 - (296 - fy) * rf;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(335 + i * 45, sy, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = text; ctx.font = "10px monospace"; ctx.fillText(`Rf=${rf}`, 320 + i * 45, sy - 14);
       });
+      ctx.fillStyle = text; ctx.font = "12px monospace";
+      ctx.fillText(`Capillary Velocity v = ${(p * 1.4).toFixed(1)} mm/s`, 24, h - 20);
     } else {
-      // graph / equil default
+      // graph & equil: physics-style curve with live velocity/slope readout
       ctx.strokeStyle = muted; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(90, 50); ctx.lineTo(90, h - 55); ctx.lineTo(w - 70, h - 55); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(80, 52); ctx.lineTo(80, h - 62); ctx.lineTo(w - 60, h - 62); ctx.stroke();
+      ctx.fillStyle = text; ctx.font = "12px monospace"; ctx.fillText("Energy / Rate", 20, 44); ctx.fillText("Reaction Coordinate →", w - 210, h - 32);
+      const peak = 110 + p * 8;
       ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.beginPath();
-      for (let i = 0; i <= 60; i++) {
-        const f = i / 60;
-        const x = 90 + f * (w - 160);
-        const y = h - 90 - Math.sin(f * Math.PI + simT * 0.4) * (90 + p * 8);
+      const getY = f => (h - 96) - Math.exp(-((f - 0.45) ** 2) / 0.045) * peak + (activeModel.extra.isExo ? f * 45 : 0);
+      for (let i = 0; i <= 80; i++) {
+        const f = i / 80;
+        const x = 80 + f * (w - 140), y = getY(f);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
+
+      const rateStep = 0.16 + p * 0.02;
+      const df = (simT * rateStep) % 1;
+      const dx = 80 + df * (w - 140), dy = getY(df);
+      const slope = ((0.45 - df) * p * 12).toFixed(1);
+      ctx.fillStyle = accent3; ctx.beginPath(); ctx.arc(dx, dy, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = text; ctx.font = "11px monospace";
+      ctx.fillText(df < 0.45 ? `Climbing Barrier | Slope = ${slope}` : `Releasing Energy | Slope = ${slope}`, Math.min(w - 250, Math.max(90, dx - 65)), Math.max(66, dy - 16));
+      ctx.fillText(`Sim Velocity = ${(rateStep * 140).toFixed(0)} px/s | Param = ${p}`, 80, h - 16);
     }
 
-    ctx.fillStyle = text; ctx.font = "12px monospace";
-    ctx.fillText(`Model: ${activeModel.title}`, 16, 24);
+    ctx.fillStyle = "rgba(7,17,30,0.82)";
+    ctx.fillRect(10, 8, w - 20, 28);
+    ctx.fillStyle = text; ctx.font = "bold 12px monospace";
+    ctx.fillText(`${activeModel.title}   |   ${computeLiveReadout()}`, 18, 26);
   }
 
   document.getElementById("megaSearch").addEventListener("input", e => { searchText = e.target.value; renderList(); });
-  document.getElementById("megaParamSlider").addEventListener("input", () => { updateMeta(); });
+  slider.addEventListener("input", () => { updateMeta(); });
   document.getElementById("megaPlayBtn").addEventListener("click", () => {
     playing = !playing;
     document.getElementById("megaPlayBtn").textContent = playing ? "Pause" : "Play";
   });
+  document.getElementById("megaResetBtn").addEventListener("click", () => { simT = 0; slider.value = 5; updateMeta(); });
 
-  renderCatBar();
-  renderList();
-  updateMeta();
-
+  renderCatBar(); renderList(); updateMeta();
   let prev = performance.now();
   function tick(now) {
     const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
     if (playing) simT += dt;
+    if (playing && activeModel.renderType === "graph") updateMeta();
     draw();
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 })();
 </script>
-<!-- ===== END EXPANSION PACK ===== -->
-
-</body>
+<!-- ===== END EXPANSION PACK (v3) ===== -->
+ </body>
 </html>
